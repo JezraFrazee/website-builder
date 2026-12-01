@@ -26,9 +26,13 @@ import { Tenants } from './collections/Tenants'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 import { buildR2StorageOptions } from './utilities/r2Storage'
+import { getAllowedOrigins, getServerURL } from './utilities/serverURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const serverURL = getServerURL()
+const allowedOrigins = getAllowedOrigins()
 
 export default buildConfig({
   admin: {
@@ -55,9 +59,11 @@ export default buildConfig({
     ContactInfo,
     SiteMetadata,
   ],
+  cors: [...allowedOrigins],
+  csrf: [...allowedOrigins],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  serverURL,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
