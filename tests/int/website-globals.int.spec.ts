@@ -205,13 +205,12 @@ describe('Per-tenant website globals', () => {
           openInNewTab: false,
           url: '/contact',
         },
+        extraLinks: [
+          { label: 'Docs', openInNewTab: true, url: 'https://docs.northwind.example.com' },
+          { label: 'Status', openInNewTab: true, url: 'https://status.northwind.example.com' },
+        ],
         logo: logoMedia.id,
         logoText: 'Northwind Studio',
-        navItems: [
-          { label: 'Services', openInNewTab: false, url: '/services' },
-          { label: 'Work', openInNewTab: false, url: '/work' },
-          { label: 'Docs', openInNewTab: true, url: 'https://docs.northwind.example.com' },
-        ],
         tenant: tenantA.id,
       },
       overrideAccess: false,
@@ -226,11 +225,8 @@ describe('Per-tenant website globals', () => {
           openInNewTab: true,
           url: 'https://app.aurora.example.com/signup',
         },
+        extraLinks: [{ label: 'API Docs', openInNewTab: true, url: 'https://api.aurora.example.com' }],
         logoText: 'Aurora Labs',
-        navItems: [
-          { label: 'Platform', openInNewTab: false, url: '/platform' },
-          { label: 'Pricing', openInNewTab: false, url: '/pricing' },
-        ],
         tenant: tenantB.id,
       },
       overrideAccess: false,
@@ -240,20 +236,21 @@ describe('Per-tenant website globals', () => {
     tenantAFooter = await payload.create({
       collection: 'footer',
       data: {
-        columns: [
+        copyrightText: '© 2026 Northwind Studio. All rights reserved.',
+        extraLinks: [
           {
-            heading: 'Company',
-            links: [
-              { label: 'About', openInNewTab: false, url: '/about' },
-              { label: 'Careers', openInNewTab: false, url: '/careers' },
-            ],
+            label: 'Careers',
+            location: 'footer-main',
+            openInNewTab: true,
+            url: 'https://jobs.northwind.example.com',
           },
           {
-            heading: 'Resources',
-            links: [{ label: 'Blog', openInNewTab: false, url: '/blog' }],
+            label: 'Security',
+            location: 'footer-legal',
+            openInNewTab: false,
+            url: 'https://trust.northwind.example.com',
           },
         ],
-        copyrightText: '© 2026 Northwind Studio. All rights reserved.',
         logo: logoMedia.id,
         socialLinks: [
           { platform: 'LinkedIn', url: 'https://linkedin.com/company/northwind' },
@@ -269,13 +266,10 @@ describe('Per-tenant website globals', () => {
     tenantBFooter = await payload.create({
       collection: 'footer',
       data: {
-        columns: [
-          {
-            heading: 'Product',
-            links: [{ label: 'Changelog', openInNewTab: false, url: '/changelog' }],
-          },
-        ],
         copyrightText: '© 2026 Aurora Labs Inc.',
+        extraLinks: [
+          { label: 'Changelog', openInNewTab: true, url: 'https://changelog.aurora.example.com' },
+        ],
         socialLinks: [{ platform: 'X', url: 'https://x.com/auroralabs' }],
         tagline: 'Observability built for edge workloads.',
         tenant: tenantB.id,
@@ -410,16 +404,38 @@ describe('Per-tenant website globals', () => {
 
   it('stores and retrieves all 4 per-tenant globals independently across 2 tenants', async () => {
     expect(tenantAHeader.logoText).toBe('Northwind Studio')
-    expect(tenantAHeader.navItems).toHaveLength(3)
+    expect(tenantAHeader.extraLinks).toHaveLength(2)
     expect(tenantAHeader.ctaButton).toMatchObject({ label: 'Book a Call', url: '/contact' })
     expect(tenantBHeader.logoText).toBe('Aurora Labs')
-    expect(tenantBHeader.navItems).toHaveLength(2)
+    expect(tenantBHeader.extraLinks).toHaveLength(1)
 
-    expect(tenantAFooter.columns).toHaveLength(2)
-    expect(tenantAFooter.columns?.[0]?.links).toHaveLength(2)
+    expect(tenantAFooter.extraLinks).toHaveLength(2)
+    expect(tenantAFooter.extraLinks?.[0]).toMatchObject({
+      label: 'Careers',
+      location: 'footer-main',
+    })
+    expect(tenantAFooter.extraLinks?.[1]).toMatchObject({
+      label: 'Security',
+      location: 'footer-legal',
+    })
     expect(tenantAFooter.socialLinks).toHaveLength(2)
     expect(tenantAFooter.copyrightText).toContain('Northwind Studio')
     expect(tenantBFooter.tagline).toContain('edge workloads')
+    expect(tenantBFooter.extraLinks?.[0]?.location).toBe('footer-main')
+
+    const headerExtraField = payload.collections.header.config.fields.find(
+      (f) => f.type === 'array' && f.name === 'extraLinks',
+    )
+    expect(headerExtraField?.type === 'array' ? headerExtraField.admin?.description : '').toContain(
+      'navLocations',
+    )
+
+    const footerExtraField = payload.collections.footer.config.fields.find(
+      (f) => f.type === 'array' && f.name === 'extraLinks',
+    )
+    expect(footerExtraField?.type === 'array' ? footerExtraField.admin?.description : '').toContain(
+      'navLocations',
+    )
 
     expect(tenantAContact.address).toMatchObject({
       city: 'Portland',

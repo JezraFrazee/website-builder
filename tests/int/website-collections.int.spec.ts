@@ -291,6 +291,8 @@ describe('Tenant-scoped website builder collections', () => {
           description: 'Alpha homepage description',
           title: 'Alpha — Home',
         },
+        navLabel: 'Home',
+        navLocations: ['header', 'footer-main'],
         slug: 'home',
         tenant: tenantA.id,
         title: 'Alpha Home',
@@ -737,5 +739,72 @@ describe('Tenant-scoped website builder collections', () => {
     if (createdMcpDoc?.id) {
       createdTestimonialIds.push(createdMcpDoc.id)
     }
+  })
+
+  it('enables orderable (_order populated and sortable) on pages, faqs, and testimonials and stores page nav fields', async () => {
+    expect(payload.collections.pages.config.orderable).toBe(true)
+    expect(payload.collections.faqs.config.orderable).toBe(true)
+    expect(payload.collections.testimonials.config.orderable).toBe(true)
+
+    expect(tenantAPage.navLocations).toEqual(['header', 'footer-main'])
+    expect(tenantAPage.navLabel).toBe('Home')
+    expect(typeof tenantAPage._order).toBe('string')
+    expect(typeof tenantADraftPage._order).toBe('string')
+
+    const secondFaq = await payload.create({
+      collection: 'faqs',
+      data: {
+        answer: lexicalParagraph('Alpha offers 30-day returns.'),
+        category: 'Returns',
+        question: 'What is the return policy?',
+        tenant: tenantA.id,
+      },
+      overrideAccess: false,
+      user: tenantAAdmin,
+    })
+    createdFaqIds.push(secondFaq.id)
+
+    expect(typeof tenantAFaq._order).toBe('string')
+    expect(typeof secondFaq._order).toBe('string')
+    expect((tenantAFaq._order ?? '') < (secondFaq._order ?? '')).toBe(true)
+
+    const sortedFaqs = await payload.find({
+      collection: 'faqs',
+      overrideAccess: false,
+      sort: '_order',
+      user: tenantAAdmin,
+      where: { id: { in: [tenantAFaq.id, secondFaq.id] } },
+    })
+    expect(sortedFaqs.docs.map((doc) => doc.id)).toEqual([tenantAFaq.id, secondFaq.id])
+
+    const secondTestimonial = await payload.create({
+      collection: 'testimonials',
+      data: {
+        authorName: 'Devon Brooks',
+        company: 'Lumen Co',
+        quote: 'Smooth migration and crisp tooling.',
+        rating: 5,
+        tenant: tenantA.id,
+      },
+      overrideAccess: false,
+      user: tenantAAdmin,
+    })
+    createdTestimonialIds.push(secondTestimonial.id)
+
+    expect(typeof tenantATestimonial._order).toBe('string')
+    expect(typeof secondTestimonial._order).toBe('string')
+    expect((tenantATestimonial._order ?? '') < (secondTestimonial._order ?? '')).toBe(true)
+
+    const sortedTestimonials = await payload.find({
+      collection: 'testimonials',
+      overrideAccess: false,
+      sort: '_order',
+      user: tenantAAdmin,
+      where: { id: { in: [tenantATestimonial.id, secondTestimonial.id] } },
+    })
+    expect(sortedTestimonials.docs.map((doc) => doc.id)).toEqual([
+      tenantATestimonial.id,
+      secondTestimonial.id,
+    ])
   })
 })

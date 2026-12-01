@@ -42,6 +42,7 @@ const validatePageSlug: TextFieldSingleValidation = async (value, args) => {
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
+  orderable: true,
   access: {
     create: canCreateTenantContent,
     delete: canMutateTenantContent,
@@ -54,7 +55,7 @@ export const Pages: CollectionConfig = {
     update: canMutateTenantContent,
   },
   admin: {
-    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'slug', 'navLocations', '_status', 'updatedAt'],
     group: 'Website',
     useAsTitle: 'title',
   },
@@ -89,6 +90,32 @@ export const Pages: CollectionConfig = {
       index: true,
       required: true,
       validate: validatePageSlug,
+    },
+    {
+      name: 'navLocations',
+      type: 'select',
+      admin: {
+        description:
+          'Navigation menus where this published page appears automatically (ordered by list order).',
+        position: 'sidebar',
+      },
+      hasMany: true,
+      index: true,
+      label: 'Navigation Locations',
+      options: [
+        { label: 'Header', value: 'header' },
+        { label: 'Footer - Main', value: 'footer-main' },
+        { label: 'Footer - Legal', value: 'footer-legal' },
+      ],
+    },
+    {
+      name: 'navLabel',
+      type: 'text',
+      admin: {
+        description: 'Optional label override in navigation menus. Defaults to the page title.',
+        position: 'sidebar',
+      },
+      label: 'Navigation Label',
     },
     {
       type: 'tabs',

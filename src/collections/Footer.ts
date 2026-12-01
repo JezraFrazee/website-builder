@@ -21,20 +21,32 @@ export const Footer: CollectionConfig = {
       type: 'text',
     },
     {
-      name: 'columns',
+      name: 'extraLinks',
       type: 'array',
+      admin: {
+        description:
+          'Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).',
+      },
       fields: [
+        ...createLinkFields({ required: true }),
         {
-          name: 'heading',
-          type: 'text',
-          required: true,
-        },
-        {
-          name: 'links',
-          type: 'array',
-          fields: createLinkFields({ required: true }),
+          name: 'location',
+          type: 'select',
+          admin: {
+            description: 'Which footer link group this extra link is appended to.',
+          },
+          defaultValue: 'footer-main',
+          options: [
+            { label: 'Footer - Main', value: 'footer-main' },
+            { label: 'Footer - Legal', value: 'footer-legal' },
+          ],
         },
       ],
+      label: 'Extra Links',
+      labels: {
+        plural: 'Extra Links',
+        singular: 'Extra Link',
+      },
     },
     createSocialLinksField(),
     {
