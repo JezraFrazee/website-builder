@@ -30,7 +30,7 @@ const mcpRequest = async (body: Record<string, unknown>, apiKey?: string): Promi
 
 describe('MCP endpoint', () => {
   let payload: Payload
-  let userId: number
+  let userId: string
   const apiKey = randomUUID()
   const email = `mcp-test-${randomUUID()}@example.com`
 
