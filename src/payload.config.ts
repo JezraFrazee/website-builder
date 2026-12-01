@@ -8,10 +8,14 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { isSuperAdmin } from './access/isSuperAdmin'
+import { ContactInfo } from './collections/ContactInfo'
 import { Contacts } from './collections/Contacts'
 import { Folders } from './collections/Folders'
+import { Footer } from './collections/Footer'
+import { Header } from './collections/Header'
 import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
+import { SiteMetadata } from './collections/SiteMetadata'
 import { Tags } from './collections/Tags'
 import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
@@ -27,7 +31,20 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Tenants, Media, Folders, Tags, Contacts, Projects, Tasks],
+  collections: [
+    Users,
+    Tenants,
+    Media,
+    Folders,
+    Tags,
+    Contacts,
+    Projects,
+    Tasks,
+    Header,
+    Footer,
+    ContactInfo,
+    SiteMetadata,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -46,7 +63,20 @@ export default buildConfig({
   },
   plugins: [
     multiTenantPlugin({
-      collections: {},
+      collections: {
+        header: {
+          isGlobal: true,
+        },
+        footer: {
+          isGlobal: true,
+        },
+        'contact-info': {
+          isGlobal: true,
+        },
+        'site-metadata': {
+          isGlobal: true,
+        },
+      },
       tenantsArrayField: {
         includeDefaultField: true,
         rowFields: [

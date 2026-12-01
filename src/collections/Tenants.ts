@@ -42,6 +42,30 @@ const removeDeletedTenantFromUsers: CollectionBeforeDeleteHook = async ({ id, re
   }
 }
 
+const deleteTenantScopedDocs: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  for (const collection of req.payload.config.collections) {
+    const hasTenantField = collection.fields.some(
+      (field) =>
+        'name' in field &&
+        field.name === 'tenant' &&
+        field.type === 'relationship' &&
+        field.relationTo === 'tenants',
+    )
+    if (!hasTenantField) continue
+
+    await req.payload.delete({
+      collection: collection.slug,
+      overrideAccess: true,
+      req,
+      where: {
+        tenant: {
+          equals: id,
+        },
+      },
+    })
+  }
+}
+
 export const Tenants: CollectionConfig = {
   slug: 'tenants',
   access: {
@@ -55,7 +79,7 @@ export const Tenants: CollectionConfig = {
     useAsTitle: 'name',
   },
   hooks: {
-    beforeDelete: [removeDeletedTenantFromUsers],
+    beforeDelete: [removeDeletedTenantFromUsers, deleteTenantScopedDocs],
   },
   fields: [
     {
