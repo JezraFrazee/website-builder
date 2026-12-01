@@ -12,6 +12,7 @@ import {
   CaseStudyDetailsSection,
   ContactSection,
   ContentSection,
+  CookiePolicySection,
   CTASection,
   FAQsSection,
   FeaturedGalleryItemsSection,
@@ -21,10 +22,12 @@ import {
   HeroSection,
   MediaSection,
   NewsletterSection,
+  PrivacyPolicySection,
   ProcessSection,
   ServiceDetailsSection,
   ServicesFeaturedSection,
   ServicesSection,
+  TermsAndConditionsSection,
   TestimonialSection,
   TestimonialsFeaturedSection,
   TestimonialsSection,
@@ -87,6 +90,12 @@ const renderBlock = (block: PageBlock, index: number): React.ReactNode => {
       return <BlogPostsFeaturedSection key={key} {...block} />
     case 'blogPostDetails':
       return <BlogPostDetailsSection key={key} {...block} />
+    case 'termsAndConditions':
+      return <TermsAndConditionsSection key={key} {...block} />
+    case 'privacyPolicy':
+      return <PrivacyPolicySection key={key} {...block} />
+    case 'cookiePolicy':
+      return <CookiePolicySection key={key} {...block} />
     case 'content':
       return <ContentSection key={key} {...block} />
     case 'features':

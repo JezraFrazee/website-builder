@@ -32,6 +32,9 @@ const REQUIRED_BLOCKS: ReadonlyArray<{ label: string; slug: string }> = [
   { label: 'Blog posts', slug: 'blogPosts' },
   { label: 'Blog posts - featured', slug: 'blogPostsFeatured' },
   { label: 'Blog post - details', slug: 'blogPostDetails' },
+  { label: 'Terms & conditions', slug: 'termsAndConditions' },
+  { label: 'Privacy policy', slug: 'privacyPolicy' },
+  { label: 'Cookie policy', slug: 'cookiePolicy' },
 ]
 
 const lexicalParagraph = (text: string): Faq['answer'] => ({
@@ -166,10 +169,12 @@ describe('Page placeholder blocks', () => {
     }
   })
 
-  it('registers all 23 required blocks with exact labels on Pages.layout', () => {
+  it('registers all 26 required blocks with exact labels on Pages.layout (29 total)', () => {
     const pagesConfig = payload.collections.pages.config
     const layoutBlocks = findLayoutBlocks(pagesConfig.fields)
     const bySlug = new Map(layoutBlocks.map((block) => [block.slug, block]))
+
+    expect(layoutBlocks).toHaveLength(29)
 
     for (const required of REQUIRED_BLOCKS) {
       const block = bySlug.get(required.slug)
@@ -183,7 +188,7 @@ describe('Page placeholder blocks', () => {
     expect(bySlug.has('mediaBlock')).toBe(true)
   })
 
-  it('creates, reads, and renders a page containing all 23 required blocks', async () => {
+  it('creates, reads, and renders a page containing all 26 required blocks', async () => {
     const layout: NonNullable<Page['layout']> = [
       { blockType: 'hero', heading: 'Hero Heading' },
       { blockType: 'callToAction', heading: 'CTA Heading' },
@@ -212,6 +217,9 @@ describe('Page placeholder blocks', () => {
       { blockType: 'blogPosts', heading: 'Blog Posts' },
       { blockType: 'blogPostsFeatured', heading: 'Featured Blog Posts' },
       { blockType: 'blogPostDetails', heading: 'Blog Post Details' },
+      { blockType: 'termsAndConditions', heading: 'Terms & Conditions' },
+      { blockType: 'privacyPolicy', heading: 'Privacy Policy' },
+      { blockType: 'cookiePolicy', heading: 'Cookie Policy' },
     ]
 
     const createdPage = await payload.create({
@@ -221,7 +229,7 @@ describe('Page placeholder blocks', () => {
         layout,
         slug: `all-blocks-${randomUUID().slice(0, 6)}`,
         tenant: tenant.id,
-        title: 'All 23 Blocks Page',
+        title: 'All 26 Blocks Page',
       },
       overrideAccess: false,
       user: superAdmin,

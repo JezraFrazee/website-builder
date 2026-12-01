@@ -415,6 +415,9 @@ export interface Page {
         | BlogPostsBlock
         | BlogPostsFeaturedBlock
         | BlogPostDetailsBlock
+        | TermsAndConditionsBlock
+        | PrivacyPolicyBlock
+        | CookiePolicyBlock
         | ContentBlock
         | FeaturesBlock
         | MediaBlock
@@ -954,6 +957,57 @@ export interface BlogPostDetailsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'blogPostDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TermsAndConditionsBlock".
+ */
+export interface TermsAndConditionsBlock {
+  /**
+   * Placeholder for the Terms & conditions block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'termsAndConditions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyPolicyBlock".
+ */
+export interface PrivacyPolicyBlock {
+  /**
+   * Placeholder for the Privacy policy block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'privacyPolicy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CookiePolicyBlock".
+ */
+export interface CookiePolicyBlock {
+  /**
+   * Placeholder for the Cookie policy block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cookiePolicy';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1565,6 +1619,9 @@ export interface PagesSelect<T extends boolean = true> {
         blogPosts?: T | BlogPostsBlockSelect<T>;
         blogPostsFeatured?: T | BlogPostsFeaturedBlockSelect<T>;
         blogPostDetails?: T | BlogPostDetailsBlockSelect<T>;
+        termsAndConditions?: T | TermsAndConditionsBlockSelect<T>;
+        privacyPolicy?: T | PrivacyPolicyBlockSelect<T>;
+        cookiePolicy?: T | CookiePolicyBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         features?: T | FeaturesBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
@@ -1835,6 +1892,36 @@ export interface BlogPostsFeaturedBlockSelect<T extends boolean = true> {
  * via the `definition` "BlogPostDetailsBlock_select".
  */
 export interface BlogPostDetailsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TermsAndConditionsBlock_select".
+ */
+export interface TermsAndConditionsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyPolicyBlock_select".
+ */
+export interface PrivacyPolicyBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CookiePolicyBlock_select".
+ */
+export interface CookiePolicyBlockSelect<T extends boolean = true> {
   heading?: T;
   description?: T;
   id?: T;

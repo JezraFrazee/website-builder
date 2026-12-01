@@ -11,6 +11,7 @@ import type {
   CaseStudyDetailsBlock,
   ContactSectionBlock,
   ContentBlock,
+  CookiePolicyBlock,
   FAQSectionBlock,
   FeaturedGalleryItemsBlock,
   FeaturesBlock,
@@ -19,10 +20,12 @@ import type {
   HeroBlock,
   MediaBlock,
   NewsletterBlock,
+  PrivacyPolicyBlock,
   ProcessBlock,
   ServiceDetailsBlock,
   ServicesBlock,
   ServicesFeaturedBlock,
+  TermsAndConditionsBlock,
   TestimonialBlock,
   TestimonialsFeaturedBlock,
   TestimonialsSectionBlock,
@@ -397,6 +400,48 @@ export const BlogPostDetailsSection: React.FC<BlogPostDetailsBlock> = ({
     description={description}
     heading={heading}
     label="Blog post - details"
+  />
+)
+
+export const TermsAndConditionsSection: React.FC<TermsAndConditionsBlock> = ({
+  blockName,
+  description,
+  heading,
+}) => (
+  <PlaceholderBlock
+    blockName={blockName}
+    blockType="termsAndConditions"
+    description={description}
+    heading={heading}
+    label="Terms & conditions"
+  />
+)
+
+export const PrivacyPolicySection: React.FC<PrivacyPolicyBlock> = ({
+  blockName,
+  description,
+  heading,
+}) => (
+  <PlaceholderBlock
+    blockName={blockName}
+    blockType="privacyPolicy"
+    description={description}
+    heading={heading}
+    label="Privacy policy"
+  />
+)
+
+export const CookiePolicySection: React.FC<CookiePolicyBlock> = ({
+  blockName,
+  description,
+  heading,
+}) => (
+  <PlaceholderBlock
+    blockName={blockName}
+    blockType="cookiePolicy"
+    description={description}
+    heading={heading}
+    label="Cookie policy"
   />
 )
 

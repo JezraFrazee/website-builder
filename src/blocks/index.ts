@@ -10,6 +10,7 @@ import { CaseStudiesFeatured } from './CaseStudiesFeatured'
 import { CaseStudyDetails } from './CaseStudyDetails'
 import { ContactSection } from './ContactSection'
 import { Content } from './Content'
+import { CookiePolicy } from './CookiePolicy'
 import { FAQSection } from './FAQSection'
 import { FeaturedGalleryItems } from './FeaturedGalleryItems'
 import { Features } from './Features'
@@ -18,10 +19,12 @@ import { GalleryFeatured } from './GalleryFeatured'
 import { Hero } from './Hero'
 import { MediaBlock } from './MediaBlock'
 import { Newsletter } from './Newsletter'
+import { PrivacyPolicy } from './PrivacyPolicy'
 import { Process } from './Process'
 import { ServiceDetails } from './ServiceDetails'
 import { Services } from './Services'
 import { ServicesFeatured } from './ServicesFeatured'
+import { TermsAndConditions } from './TermsAndConditions'
 import { Testimonial } from './Testimonial'
 import { TestimonialsFeatured } from './TestimonialsFeatured'
 import { TestimonialsSection } from './TestimonialsSection'
@@ -51,6 +54,9 @@ export const pageBlocks: Block[] = [
   BlogPosts,
   BlogPostsFeatured,
   BlogPostDetails,
+  TermsAndConditions,
+  PrivacyPolicy,
+  CookiePolicy,
   Content,
   Features,
   MediaBlock,
@@ -67,6 +73,7 @@ export {
   CaseStudyDetails,
   ContactSection,
   Content,
+  CookiePolicy,
   FAQSection,
   FeaturedGalleryItems,
   Features,
@@ -75,10 +82,12 @@ export {
   Hero,
   MediaBlock,
   Newsletter,
+  PrivacyPolicy,
   Process,
   ServiceDetails,
   Services,
   ServicesFeatured,
+  TermsAndConditions,
   Testimonial,
   TestimonialsFeatured,
   TestimonialsSection,
