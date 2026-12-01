@@ -3,43 +3,48 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { getR2RemotePatterns } from './src/utilities/r2Storage'
 import { getAllowedOrigins } from './src/utilities/serverURL'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
-type RemotePattern = NonNullable<NonNullable<NextConfig['images']>['remotePatterns']>[number]
+type RemotePattern = Exclude<
+  NonNullable<NonNullable<NextConfig['images']>['remotePatterns']>[number],
+  URL
+>
 
 const getRemoteImagePatterns = (): RemotePattern[] => {
-  const candidates = [...getAllowedOrigins(), process.env.R2_PUBLIC_URL].filter(
-    (value): value is string => Boolean(value),
-  )
-
   const seen = new Set<string>()
   const patterns: RemotePattern[] = []
 
-  for (const candidate of candidates) {
+  const addPattern = (pattern: RemotePattern) => {
+    const key = `${pattern.protocol ?? ''}://${pattern.hostname}:${pattern.port ?? ''}${pattern.pathname ?? ''}`
+    if (seen.has(key)) {
+      return
+    }
+    seen.add(key)
+    patterns.push(pattern)
+  }
+
+  for (const origin of getAllowedOrigins()) {
     try {
-      const trimmed = candidate.trim()
-      const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
-      const parsed = new URL(hasScheme ? trimmed : `https://${trimmed}`)
+      const parsed = new URL(origin)
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
         continue
       }
-      const protocol = parsed.protocol === 'http:' ? 'http' : 'https'
-      const key = `${protocol}://${parsed.hostname}:${parsed.port}`
-      if (seen.has(key)) {
-        continue
-      }
-      seen.add(key)
-      patterns.push({
+      addPattern({
         hostname: parsed.hostname,
         ...(parsed.port ? { port: parsed.port } : {}),
-        protocol,
+        protocol: parsed.protocol === 'http:' ? 'http' : 'https',
       })
     } catch {
       // Ignore malformed URLs
     }
+  }
+
+  for (const pattern of getR2RemotePatterns()) {
+    addPattern(pattern)
   }
 
   return patterns

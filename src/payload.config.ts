@@ -1,7 +1,8 @@
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -24,6 +25,7 @@ import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { buildR2StorageOptions } from './utilities/r2Storage'
 import { getAllowedOrigins, getServerURL } from './utilities/serverURL'
 
 const filename = fileURLToPath(import.meta.url)
@@ -65,10 +67,17 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
+  db: mongooseAdapter({
+    connectOptions: {
+      // Conservative serverless pool and timeout defaults for MongoDB Atlas on Vercel.
+      maxIdleTimeMS: 30_000,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 10_000,
     },
+    // Wait for indexes before running tests so fresh replica sets do not hit
+    // catalog-change write conflicts on the first transaction.
+    ensureIndexes: Boolean(process.env.VITEST),
+    url: process.env.DATABASE_URI || process.env.DATABASE_URL || '',
   }),
   localization: {
     locales: [{ code: 'en', label: 'English' }],
@@ -135,6 +144,7 @@ export default buildConfig({
       },
     }),
   ],
+  storage: [s3Storage(buildR2StorageOptions())],
   upload: {
     transformers: [sharpTransformer()],
   },

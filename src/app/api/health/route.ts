@@ -1,6 +1,8 @@
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
+import { buildR2StorageOptions } from '@/utilities/r2Storage'
+
 export const dynamic = 'force-dynamic'
 
 type StorageBackend = 'local' | 'r2'
@@ -18,14 +20,7 @@ const detectStorage = (
     return 'r2'
   }
 
-  const hasR2Env = Boolean(
-    env.R2_BUCKET &&
-    env.R2_ACCESS_KEY_ID &&
-    env.R2_SECRET_ACCESS_KEY &&
-    (env.R2_ENDPOINT || env.R2_ACCOUNT_ID),
-  )
-
-  return hasR2Env ? 'r2' : 'local'
+  return buildR2StorageOptions(env).enabled ? 'r2' : 'local'
 }
 
 export async function GET(): Promise<Response> {
