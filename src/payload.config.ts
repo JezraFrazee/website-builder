@@ -10,15 +10,19 @@ import { fileURLToPath } from 'url'
 import { isSuperAdmin } from './access/isSuperAdmin'
 import { ContactInfo } from './collections/ContactInfo'
 import { Contacts } from './collections/Contacts'
+import { FAQs } from './collections/FAQs'
 import { Folders } from './collections/Folders'
 import { Footer } from './collections/Footer'
 import { Header } from './collections/Header'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
 import { Projects } from './collections/Projects'
+import { Redirects } from './collections/Redirects'
 import { SiteMetadata } from './collections/SiteMetadata'
 import { Tags } from './collections/Tags'
 import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
+import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -34,6 +38,10 @@ export default buildConfig({
   collections: [
     Users,
     Tenants,
+    Pages,
+    Redirects,
+    FAQs,
+    Testimonials,
     Media,
     Folders,
     Tags,
@@ -64,6 +72,10 @@ export default buildConfig({
   plugins: [
     multiTenantPlugin({
       collections: {
+        faqs: {},
+        pages: {},
+        redirects: {},
+        testimonials: {},
         header: {
           isGlobal: true,
         },
