@@ -11,9 +11,9 @@ const REORDER_URL = 'http://localhost:3000/api/reorder'
 
 describe('Auto-generated tenant navigation & Pages ordering', () => {
   let payload: Payload
-  const createdTenantIds: number[] = []
-  const createdUserIds: number[] = []
-  const createdPageIds: number[] = []
+  const createdTenantIds: string[] = []
+  const createdUserIds: string[] = []
+  const createdPageIds: string[] = []
 
   let superAdmin: User
   let tenantAAdmin: User
