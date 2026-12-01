@@ -9,12 +9,16 @@ import { fileURLToPath } from 'url'
 
 import { isSuperAdmin } from './access/isSuperAdmin'
 import { Contacts } from './collections/Contacts'
+import { FAQs } from './collections/FAQs'
 import { Folders } from './collections/Folders'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
 import { Projects } from './collections/Projects'
+import { Redirects } from './collections/Redirects'
 import { Tags } from './collections/Tags'
 import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
+import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -27,7 +31,20 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Tenants, Media, Folders, Tags, Contacts, Projects, Tasks],
+  collections: [
+    Users,
+    Tenants,
+    Pages,
+    Redirects,
+    FAQs,
+    Testimonials,
+    Media,
+    Folders,
+    Tags,
+    Contacts,
+    Projects,
+    Tasks,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -46,7 +63,12 @@ export default buildConfig({
   },
   plugins: [
     multiTenantPlugin({
-      collections: {},
+      collections: {
+        faqs: {},
+        pages: {},
+        redirects: {},
+        testimonials: {},
+      },
       tenantsArrayField: {
         includeDefaultField: true,
         rowFields: [
