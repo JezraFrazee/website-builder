@@ -4,8 +4,8 @@ export const FAQSection: Block = {
   slug: 'faqSection',
   interfaceName: 'FAQSectionBlock',
   labels: {
-    singular: 'FAQ Section',
-    plural: 'FAQ Sections',
+    singular: 'FAQs',
+    plural: 'FAQs',
   },
   fields: [
     {

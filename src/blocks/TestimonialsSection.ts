@@ -4,7 +4,7 @@ export const TestimonialsSection: Block = {
   slug: 'testimonialsSection',
   interfaceName: 'TestimonialsSectionBlock',
   labels: {
-    singular: 'Testimonials Section',
+    singular: 'Testimonials',
     plural: 'Testimonials Sections',
   },
   fields: [
