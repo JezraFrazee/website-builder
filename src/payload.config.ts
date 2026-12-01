@@ -2,6 +2,7 @@ import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -24,6 +25,7 @@ import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { buildR2StorageOptions } from './utilities/r2Storage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -129,6 +131,7 @@ export default buildConfig({
       },
     }),
   ],
+  storage: [s3Storage(buildR2StorageOptions())],
   upload: {
     transformers: [sharpTransformer()],
   },
