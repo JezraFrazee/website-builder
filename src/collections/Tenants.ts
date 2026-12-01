@@ -1,4 +1,9 @@
-import type { CollectionBeforeDeleteHook, CollectionConfig, FieldHook } from 'payload'
+import type {
+  CollectionBeforeDeleteHook,
+  CollectionConfig,
+  FieldHook,
+  TextFieldSingleValidation,
+} from 'payload'
 
 import { isSuperAdminAccess } from '../access/isSuperAdmin'
 
@@ -8,8 +13,47 @@ const normalizeDomain: FieldHook = ({ value }) => {
   return trimmed.length > 0 ? trimmed : null
 }
 
-// SQLite enforces NOT NULL on users_tenants.tenant_id before afterDelete hooks run,
-// so detach users before deleting the tenant row.
+// MongoDB sparse unique indexes still index explicit null values, so enforce
+// uniqueness for non-empty domains in validation while keeping domain indexed.
+const validateUniqueDomain: TextFieldSingleValidation = async (value, { id, req }) => {
+  if (typeof value !== 'string' || value.length === 0) return true
+  if (!req?.payload) return true
+
+  const existing = await req.payload.find({
+    collection: 'tenants',
+    depth: 0,
+    limit: 1,
+    overrideAccess: true,
+    pagination: false,
+    req,
+    where: {
+      and: [
+        {
+          domain: {
+            equals: value,
+          },
+        },
+        ...(id != null
+          ? [
+              {
+                id: {
+                  not_equals: id,
+                },
+              },
+            ]
+          : []),
+      ],
+    },
+  })
+
+  if (existing.docs.length > 0) {
+    return 'A tenant with this domain already exists.'
+  }
+
+  return true
+}
+
+// Detach deleted tenants from users so no dangling tenant references remain.
 const removeDeletedTenantFromUsers: CollectionBeforeDeleteHook = async ({ id, req }) => {
   const usersWithTenant = await req.payload.find({
     collection: 'users',
@@ -26,8 +70,8 @@ const removeDeletedTenantFromUsers: CollectionBeforeDeleteHook = async ({ id, re
 
   for (const user of usersWithTenant.docs) {
     const remainingTenants = (user.tenants ?? []).filter((row) => {
-      const tenantId = typeof row.tenant === 'object' ? row.tenant.id : row.tenant
-      return tenantId !== id
+      const tenantId = row.tenant && typeof row.tenant === 'object' ? row.tenant.id : row.tenant
+      return String(tenantId) !== String(id)
     })
 
     await req.payload.update({
@@ -105,7 +149,7 @@ export const Tenants: CollectionConfig = {
         beforeValidate: [normalizeDomain],
       },
       index: true,
-      unique: true,
+      validate: validateUniqueDomain,
     },
     {
       name: 'domains',

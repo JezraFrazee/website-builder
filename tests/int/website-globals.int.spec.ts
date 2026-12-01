@@ -29,9 +29,9 @@ const mcpRequest = async (body: Record<string, unknown>, apiKey: string): Promis
 
 describe('Per-tenant website globals', () => {
   let payload: Payload
-  const createdTenantIds: number[] = []
-  const createdUserIds: number[] = []
-  const createdMediaIds: number[] = []
+  const createdTenantIds: string[] = []
+  const createdUserIds: string[] = []
+  const createdMediaIds: string[] = []
 
   let superAdmin: User
   let tenantAAdmin: User
