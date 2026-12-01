@@ -4,7 +4,7 @@ export const ContactSection: Block = {
   slug: 'contactSection',
   interfaceName: 'ContactSectionBlock',
   labels: {
-    singular: 'Contact Section',
+    singular: 'Contact',
     plural: 'Contact Sections',
   },
   fields: [

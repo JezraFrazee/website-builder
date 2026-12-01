@@ -6,8 +6,8 @@ export const CallToAction: Block = {
   slug: 'callToAction',
   interfaceName: 'CallToActionBlock',
   labels: {
-    singular: 'Call to Action',
-    plural: 'Calls to Action',
+    singular: 'CTA',
+    plural: 'CTAs',
   },
   fields: [
     {

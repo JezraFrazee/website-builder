@@ -393,13 +393,34 @@ export interface Page {
   layout?:
     | (
         | HeroBlock
+        | CallToActionBlock
+        | TestimonialBlock
+        | TestimonialsSectionBlock
+        | TestimonialsFeaturedBlock
+        | FAQSectionBlock
+        | AboutBlock
+        | ValuesBlock
+        | ProcessBlock
+        | ContactSectionBlock
+        | GalleryBlock
+        | GalleryFeaturedBlock
+        | CaseStudiesBlock
+        | CaseStudyDetailsBlock
+        | CaseStudiesFeaturedBlock
+        | ServicesBlock
+        | ServiceDetailsBlock
+        | ServicesFeaturedBlock
+        | FeaturedGalleryItemsBlock
+        | NewsletterBlock
+        | BlogPostsBlock
+        | BlogPostsFeaturedBlock
+        | BlogPostDetailsBlock
+        | TermsAndConditionsBlock
+        | PrivacyPolicyBlock
+        | CookiePolicyBlock
         | ContentBlock
         | FeaturesBlock
-        | CallToActionBlock
-        | FAQSectionBlock
-        | TestimonialsSectionBlock
         | MediaBlock
-        | ContactSectionBlock
       )[]
     | null;
   seo?: {
@@ -528,45 +549,6 @@ export interface Tag {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentBlock".
- */
-export interface ContentBlock {
-  columns?:
-    | {
-        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
-        richText: LexicalRichText<LexicalNodes_4D0D72AF>;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'content';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeaturesBlock".
- */
-export interface FeaturesBlock {
-  heading?: string | null;
-  description?: string | null;
-  columns?: ('2' | '3' | '4') | null;
-  items?:
-    | {
-        /**
-         * Optional icon identifier (e.g. zap, shield, sparkles).
-         */
-        icon?: string | null;
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'features';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CallToActionBlock".
  */
 export interface CallToActionBlock {
@@ -588,36 +570,20 @@ export interface CallToActionBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FAQSectionBlock".
+ * via the `definition` "TestimonialBlock".
  */
-export interface FAQSectionBlock {
+export interface TestimonialBlock {
+  /**
+   * Placeholder for the Testimonial block.
+   */
   heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
   description?: string | null;
-  faqs: (number | Faq)[];
   id?: string | null;
   blockName?: string | null;
-  blockType: 'faqSection';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faqs".
- */
-export interface Faq {
-  id: number;
-  tenant?: (number | null) | Tenant;
-  question: string;
-  answer: LexicalRichText<LexicalNodes_4D0D72AF>;
-  category?: string | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
+  blockType: 'testimonial';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -658,15 +624,104 @@ export interface Testimonial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock".
+ * via the `definition` "TestimonialsFeaturedBlock".
  */
-export interface MediaBlock {
-  media: number | Media;
-  caption?: string | null;
-  size?: ('normal' | 'wide' | 'full') | null;
+export interface TestimonialsFeaturedBlock {
+  /**
+   * Placeholder for the Testimonials - featured block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'mediaBlock';
+  blockType: 'testimonialsFeatured';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQSectionBlock".
+ */
+export interface FAQSectionBlock {
+  heading?: string | null;
+  description?: string | null;
+  faqs: (number | Faq)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faqSection';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  question: string;
+  answer: LexicalRichText<LexicalNodes_4D0D72AF>;
+  category?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBlock".
+ */
+export interface AboutBlock {
+  /**
+   * Placeholder for the About block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'about';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ValuesBlock".
+ */
+export interface ValuesBlock {
+  /**
+   * Placeholder for the Values block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'values';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock".
+ */
+export interface ProcessBlock {
+  /**
+   * Placeholder for the Process block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'process';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -681,6 +736,329 @@ export interface ContactSectionBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'contactSection';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock".
+ */
+export interface GalleryBlock {
+  /**
+   * Placeholder for the Gallery block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryFeaturedBlock".
+ */
+export interface GalleryFeaturedBlock {
+  /**
+   * Placeholder for the Gallery - featured block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'galleryFeatured';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudiesBlock".
+ */
+export interface CaseStudiesBlock {
+  /**
+   * Placeholder for the Case studies block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'caseStudies';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudyDetailsBlock".
+ */
+export interface CaseStudyDetailsBlock {
+  /**
+   * Placeholder for the Case study - details block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'caseStudyDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudiesFeaturedBlock".
+ */
+export interface CaseStudiesFeaturedBlock {
+  /**
+   * Placeholder for the Case studies - featured block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'caseStudiesFeatured';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock".
+ */
+export interface ServicesBlock {
+  /**
+   * Placeholder for the Services block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'services';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServiceDetailsBlock".
+ */
+export interface ServiceDetailsBlock {
+  /**
+   * Placeholder for the Service - details block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'serviceDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesFeaturedBlock".
+ */
+export interface ServicesFeaturedBlock {
+  /**
+   * Placeholder for the Services - featured block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesFeatured';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedGalleryItemsBlock".
+ */
+export interface FeaturedGalleryItemsBlock {
+  /**
+   * Placeholder for the Featured Gallery Items block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featuredGalleryItems';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock".
+ */
+export interface NewsletterBlock {
+  /**
+   * Placeholder for the Newsletter block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsletter';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostsBlock".
+ */
+export interface BlogPostsBlock {
+  /**
+   * Placeholder for the Blog posts block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'blogPosts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostsFeaturedBlock".
+ */
+export interface BlogPostsFeaturedBlock {
+  /**
+   * Placeholder for the Blog posts - featured block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'blogPostsFeatured';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostDetailsBlock".
+ */
+export interface BlogPostDetailsBlock {
+  /**
+   * Placeholder for the Blog post - details block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'blogPostDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TermsAndConditionsBlock".
+ */
+export interface TermsAndConditionsBlock {
+  /**
+   * Placeholder for the Terms & conditions block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'termsAndConditions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyPolicyBlock".
+ */
+export interface PrivacyPolicyBlock {
+  /**
+   * Placeholder for the Privacy policy block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'privacyPolicy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CookiePolicyBlock".
+ */
+export interface CookiePolicyBlock {
+  /**
+   * Placeholder for the Cookie policy block.
+   */
+  heading?: string | null;
+  /**
+   * Optional placeholder copy or implementation notes.
+   */
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cookiePolicy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContentBlock".
+ */
+export interface ContentBlock {
+  columns?:
+    | {
+        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
+        richText: LexicalRichText<LexicalNodes_4D0D72AF>;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'content';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturesBlock".
+ */
+export interface FeaturesBlock {
+  heading?: string | null;
+  description?: string | null;
+  columns?: ('2' | '3' | '4') | null;
+  items?:
+    | {
+        /**
+         * Optional icon identifier (e.g. zap, shield, sparkles).
+         */
+        icon?: string | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'features';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock".
+ */
+export interface MediaBlock {
+  media: number | Media;
+  caption?: string | null;
+  size?: ('normal' | 'wide' | 'full') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1219,13 +1597,34 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         hero?: T | HeroBlockSelect<T>;
+        callToAction?: T | CallToActionBlockSelect<T>;
+        testimonial?: T | TestimonialBlockSelect<T>;
+        testimonialsSection?: T | TestimonialsSectionBlockSelect<T>;
+        testimonialsFeatured?: T | TestimonialsFeaturedBlockSelect<T>;
+        faqSection?: T | FAQSectionBlockSelect<T>;
+        about?: T | AboutBlockSelect<T>;
+        values?: T | ValuesBlockSelect<T>;
+        process?: T | ProcessBlockSelect<T>;
+        contactSection?: T | ContactSectionBlockSelect<T>;
+        gallery?: T | GalleryBlockSelect<T>;
+        galleryFeatured?: T | GalleryFeaturedBlockSelect<T>;
+        caseStudies?: T | CaseStudiesBlockSelect<T>;
+        caseStudyDetails?: T | CaseStudyDetailsBlockSelect<T>;
+        caseStudiesFeatured?: T | CaseStudiesFeaturedBlockSelect<T>;
+        services?: T | ServicesBlockSelect<T>;
+        serviceDetails?: T | ServiceDetailsBlockSelect<T>;
+        servicesFeatured?: T | ServicesFeaturedBlockSelect<T>;
+        featuredGalleryItems?: T | FeaturedGalleryItemsBlockSelect<T>;
+        newsletter?: T | NewsletterBlockSelect<T>;
+        blogPosts?: T | BlogPostsBlockSelect<T>;
+        blogPostsFeatured?: T | BlogPostsFeaturedBlockSelect<T>;
+        blogPostDetails?: T | BlogPostDetailsBlockSelect<T>;
+        termsAndConditions?: T | TermsAndConditionsBlockSelect<T>;
+        privacyPolicy?: T | PrivacyPolicyBlockSelect<T>;
+        cookiePolicy?: T | CookiePolicyBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         features?: T | FeaturesBlockSelect<T>;
-        callToAction?: T | CallToActionBlockSelect<T>;
-        faqSection?: T | FAQSectionBlockSelect<T>;
-        testimonialsSection?: T | TestimonialsSectionBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
-        contactSection?: T | ContactSectionBlockSelect<T>;
       };
   seo?:
     | T
@@ -1259,6 +1658,272 @@ export interface HeroBlockSelect<T extends boolean = true> {
         newTab?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionBlock_select".
+ */
+export interface CallToActionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  style?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        appearance?: T;
+        newTab?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialBlock_select".
+ */
+export interface TestimonialBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsSectionBlock_select".
+ */
+export interface TestimonialsSectionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  displayStyle?: T;
+  testimonials?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsFeaturedBlock_select".
+ */
+export interface TestimonialsFeaturedBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQSectionBlock_select".
+ */
+export interface FAQSectionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  faqs?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBlock_select".
+ */
+export interface AboutBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ValuesBlock_select".
+ */
+export interface ValuesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock_select".
+ */
+export interface ProcessBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactSectionBlock_select".
+ */
+export interface ContactSectionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  submitLabel?: T;
+  recipientEmail?: T;
+  successMessage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock_select".
+ */
+export interface GalleryBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryFeaturedBlock_select".
+ */
+export interface GalleryFeaturedBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudiesBlock_select".
+ */
+export interface CaseStudiesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudyDetailsBlock_select".
+ */
+export interface CaseStudyDetailsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseStudiesFeaturedBlock_select".
+ */
+export interface CaseStudiesFeaturedBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock_select".
+ */
+export interface ServicesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServiceDetailsBlock_select".
+ */
+export interface ServiceDetailsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesFeaturedBlock_select".
+ */
+export interface ServicesFeaturedBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedGalleryItemsBlock_select".
+ */
+export interface FeaturedGalleryItemsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock_select".
+ */
+export interface NewsletterBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostsBlock_select".
+ */
+export interface BlogPostsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostsFeaturedBlock_select".
+ */
+export interface BlogPostsFeaturedBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlogPostDetailsBlock_select".
+ */
+export interface BlogPostDetailsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TermsAndConditionsBlock_select".
+ */
+export interface TermsAndConditionsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyPolicyBlock_select".
+ */
+export interface PrivacyPolicyBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CookiePolicyBlock_select".
+ */
+export interface CookiePolicyBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
   id?: T;
   blockName?: T;
 }
@@ -1298,68 +1963,12 @@ export interface FeaturesBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock_select".
- */
-export interface CallToActionBlockSelect<T extends boolean = true> {
-  heading?: T;
-  description?: T;
-  style?: T;
-  links?:
-    | T
-    | {
-        label?: T;
-        url?: T;
-        appearance?: T;
-        newTab?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FAQSectionBlock_select".
- */
-export interface FAQSectionBlockSelect<T extends boolean = true> {
-  heading?: T;
-  description?: T;
-  faqs?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsSectionBlock_select".
- */
-export interface TestimonialsSectionBlockSelect<T extends boolean = true> {
-  heading?: T;
-  description?: T;
-  displayStyle?: T;
-  testimonials?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "MediaBlock_select".
  */
 export interface MediaBlockSelect<T extends boolean = true> {
   media?: T;
   caption?: T;
   size?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContactSectionBlock_select".
- */
-export interface ContactSectionBlockSelect<T extends boolean = true> {
-  heading?: T;
-  description?: T;
-  submitLabel?: T;
-  recipientEmail?: T;
-  successMessage?: T;
   id?: T;
   blockName?: T;
 }
