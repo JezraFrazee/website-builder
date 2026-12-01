@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 import {
   canCreateTenantContent,
   canMutateTenantContent,
-  canReadPublishedOrAuthenticated,
+  canReadPublicOrTenantScoped,
   enforceTenantWriteRole,
 } from '@/access/tenantAccess'
 
@@ -12,15 +12,11 @@ export const FAQs: CollectionConfig = {
   access: {
     create: canCreateTenantContent,
     delete: canMutateTenantContent,
-    read: canReadPublishedOrAuthenticated({
-      isPublished: {
-        equals: true,
-      },
-    }),
+    read: canReadPublicOrTenantScoped,
     update: canMutateTenantContent,
   },
   admin: {
-    defaultColumns: ['question', 'category', 'sortOrder', 'isPublished', 'updatedAt'],
+    defaultColumns: ['question', 'category', 'updatedAt'],
     group: 'Website',
     useAsTitle: 'question',
   },
@@ -48,24 +44,6 @@ export const FAQs: CollectionConfig = {
       admin: {
         position: 'sidebar',
       },
-      index: true,
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: 0,
-      index: true,
-    },
-    {
-      name: 'isPublished',
-      type: 'checkbox',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: true,
       index: true,
     },
   ],

@@ -334,7 +334,6 @@ describe('Per-tenant website globals', () => {
     tenantAMetadata = await payload.create({
       collection: 'site-metadata',
       data: {
-        analyticsId: 'G-NW12345678',
         canonicalUrl: 'https://northwind.example.com',
         defaultDescription: 'Northwind Studio crafts custom digital products and brand websites.',
         defaultOgImage: logoMedia.id,
@@ -343,7 +342,6 @@ describe('Per-tenant website globals', () => {
         siteName: 'Northwind Studio',
         tenant: tenantA.id,
         titleTemplate: '%s | Northwind Studio',
-        twitterHandle: '@northwindstudio',
       },
       overrideAccess: false,
       user: tenantAAdmin,
@@ -352,14 +350,12 @@ describe('Per-tenant website globals', () => {
     tenantBMetadata = await payload.create({
       collection: 'site-metadata',
       data: {
-        analyticsId: 'G-AU98765432',
         canonicalUrl: 'https://aurora.example.com',
         defaultDescription: 'Real-time metrics and traces for distributed edge systems.',
         defaultTitle: 'Aurora Labs — Edge Observability',
         siteName: 'Aurora Labs',
         tenant: tenantB.id,
         titleTemplate: '%s — Aurora Labs',
-        twitterHandle: '@auroralabs',
       },
       overrideAccess: false,
       user: superAdmin,
@@ -435,7 +431,7 @@ describe('Per-tenant website globals', () => {
 
     expect(tenantAMetadata.siteName).toBe('Northwind Studio')
     expect(tenantAMetadata.titleTemplate).toBe('%s | Northwind Studio')
-    expect(tenantAMetadata.analyticsId).toBe('G-NW12345678')
+    expect(tenantAMetadata.canonicalUrl).toBe('https://northwind.example.com')
     expect(tenantBMetadata.siteName).toBe('Aurora Labs')
 
     for (const slug of ['header', 'footer', 'contact-info', 'site-metadata'] as const) {

@@ -51,27 +51,11 @@ export const SiteMetadata: CollectionConfig = {
       ],
     },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'canonicalUrl',
-          type: 'text',
-          admin: {
-            placeholder: 'https://example.com',
-          },
-        },
-        {
-          name: 'twitterHandle',
-          type: 'text',
-          admin: {
-            placeholder: '@example',
-          },
-        },
-      ],
-    },
-    {
-      name: 'analyticsId',
+      name: 'canonicalUrl',
       type: 'text',
+      admin: {
+        placeholder: 'https://example.com',
+      },
     },
   ],
   labels: {

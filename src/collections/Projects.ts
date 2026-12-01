@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const Projects: CollectionConfig = {
   slug: 'projects',
   admin: {
-    defaultColumns: ['name', 'parent', 'viewStyle', 'isFavorite', 'isArchived', 'sortOrder'],
+    defaultColumns: ['name', 'isArchived', 'updatedAt'],
     useAsTitle: 'name',
   },
   fields: [
@@ -17,49 +17,13 @@ export const Projects: CollectionConfig = {
       type: 'textarea',
     },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'parent',
-          type: 'relationship',
-          admin: {
-            width: '50%',
-          },
-          filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
-          index: true,
-          label: 'Parent Project',
-          relationTo: 'projects',
-        },
-        {
-          name: 'color',
-          type: 'text',
-          admin: {
-            placeholder: '#db4035',
-            width: '50%',
-          },
-        },
-      ],
-    },
-    {
-      name: 'viewStyle',
-      type: 'select',
+      name: 'tasks',
+      type: 'join',
       admin: {
-        position: 'sidebar',
+        defaultColumns: ['title', 'status', 'priority', 'dueDate'],
       },
-      defaultValue: 'list',
-      options: [
-        { label: 'List', value: 'list' },
-        { label: 'Board', value: 'board' },
-      ],
-      required: true,
-    },
-    {
-      name: 'isFavorite',
-      type: 'checkbox',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: false,
+      collection: 'tasks',
+      on: 'project',
     },
     {
       name: 'isArchived',
@@ -68,15 +32,6 @@ export const Projects: CollectionConfig = {
         position: 'sidebar',
       },
       defaultValue: false,
-      index: true,
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: 0,
       index: true,
     },
   ],

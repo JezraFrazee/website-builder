@@ -65,91 +65,57 @@ describe('Projects and Tasks collections', () => {
     }
   })
 
-  it('supports projects CRUD, sub-projects, and blocks self-parenting', async () => {
-    const rootProject = await payload.create({
+  it('supports projects CRUD', async () => {
+    const project = await payload.create({
       collection: 'projects',
       data: {
-        color: '#db4035',
         description: 'Top-level product roadmap',
-        isFavorite: true,
         name: `Product Launch ${randomUUID()}`,
-        sortOrder: 1,
-        viewStyle: 'board',
       },
       overrideAccess: true,
     })
-    createdProjectIds.push(rootProject.id)
+    createdProjectIds.push(project.id)
 
-    expect(rootProject.viewStyle).toBe('board')
-    expect(rootProject.isFavorite).toBe(true)
-    expect(rootProject.isArchived).toBe(false)
-    expect(rootProject.color).toBe('#db4035')
-
-    const subProject = await payload.create({
-      collection: 'projects',
-      data: {
-        name: `Beta Checklist ${randomUUID()}`,
-        parent: rootProject.id,
-        sortOrder: 2,
-        viewStyle: 'list',
-      },
-      overrideAccess: true,
-    })
-    createdProjectIds.push(subProject.id)
-
-    expect(subProject.viewStyle).toBe('list')
-    expect(subProject.isFavorite).toBe(false)
-
-    const fetchedSub = await payload.findByID({
-      collection: 'projects',
-      depth: 1,
-      id: subProject.id,
-      overrideAccess: true,
-    })
-    expect((fetchedSub.parent as Project)?.id).toBe(rootProject.id)
-
-    await expect(
-      payload.update({
-        collection: 'projects',
-        data: { parent: rootProject.id },
-        id: rootProject.id,
-        overrideAccess: true,
-      }),
-    ).rejects.toThrow()
+    expect(project.description).toBe('Top-level product roadmap')
+    expect(project.isArchived).toBe(false)
 
     const updated = await payload.update({
       collection: 'projects',
-      data: { isArchived: true, sortOrder: 5 },
-      id: subProject.id,
+      data: { isArchived: true },
+      id: project.id,
       overrideAccess: true,
     })
     expect(updated.isArchived).toBe(true)
-    expect(updated.sortOrder).toBe(5)
 
     await payload.delete({
       collection: 'projects',
-      id: subProject.id,
+      id: project.id,
       overrideAccess: true,
     })
     const remaining = await payload.find({
       collection: 'projects',
       overrideAccess: true,
-      where: { id: { equals: subProject.id } },
+      where: { id: { equals: project.id } },
     })
     expect(remaining.totalDocs).toBe(0)
   })
 
-  it('supports tasks CRUD, subtasks, project/tag relationships, and completedAt hook', async () => {
+  it('supports tasks CRUD, subtasks, project/tag relationships, join fields, and completedAt hook', async () => {
     const project = await payload.create({
       collection: 'projects',
       data: {
-        color: '#4073ff',
         name: `Engineering ${randomUUID()}`,
-        viewStyle: 'list',
       },
       overrideAccess: true,
     })
-    createdProjectIds.push(project.id)
+    const otherProject = await payload.create({
+      collection: 'projects',
+      data: {
+        name: `Design ${randomUUID()}`,
+      },
+      overrideAccess: true,
+    })
+    createdProjectIds.push(project.id, otherProject.id)
 
     const tagUrgent = await payload.create({
       collection: 'tags',
@@ -172,7 +138,6 @@ describe('Projects and Tasks collections', () => {
         priority: '1',
         project: project.id,
         recurrence: 'every weekday',
-        sortOrder: 10,
         status: 'todo',
         tags: [tagUrgent.id, tagBackend.id],
         title: `Build task manager ${randomUUID()}`,
@@ -186,7 +151,7 @@ describe('Projects and Tasks collections', () => {
     expect(parentTask.priority).toBe('1')
     expect(parentTask.recurrence).toBe('every weekday')
 
-    const subtask = await payload.create({
+    const subtaskA = await payload.create({
       collection: 'tasks',
       data: {
         parent: parentTask.id,
@@ -197,20 +162,42 @@ describe('Projects and Tasks collections', () => {
       },
       overrideAccess: true,
     })
-    createdTaskIds.push(subtask.id)
+    const subtaskB = await payload.create({
+      collection: 'tasks',
+      data: {
+        parent: parentTask.id,
+        priority: '2',
+        project: project.id,
+        status: 'in-progress',
+        title: `Verify join fields ${randomUUID()}`,
+      },
+      overrideAccess: true,
+    })
+    const otherProjectTask = await payload.create({
+      collection: 'tasks',
+      data: {
+        priority: '3',
+        project: otherProject.id,
+        status: 'todo',
+        title: `Unrelated design task ${randomUUID()}`,
+      },
+      overrideAccess: true,
+    })
+    createdTaskIds.push(subtaskA.id, subtaskB.id, otherProjectTask.id)
 
-    expect(subtask.priority).toBe('4')
-    expect(subtask.status).toBe('todo')
-    expect(subtask.completedAt).toBeNull()
+    expect(subtaskA.priority).toBe('4')
+    expect(subtaskA.status).toBe('todo')
+    expect(subtaskA.completedAt).toBeNull()
 
     const populatedSubtask = await payload.findByID({
       collection: 'tasks',
       depth: 1,
-      id: subtask.id,
+      id: subtaskA.id,
       overrideAccess: true,
     })
     expect((populatedSubtask.parent as Task)?.id).toBe(parentTask.id)
     expect((populatedSubtask.project as Project)?.id).toBe(project.id)
+    expect(populatedSubtask.subtasks?.docs ?? []).toHaveLength(0)
 
     const populatedParent = await payload.findByID({
       collection: 'tasks',
@@ -221,6 +208,38 @@ describe('Projects and Tasks collections', () => {
     expect((populatedParent.project as Project)?.id).toBe(project.id)
     const populatedTagIds = ((populatedParent.tags as Tag[]) ?? []).map((t) => t.id)
     expect(populatedTagIds).toEqual(expect.arrayContaining([tagUrgent.id, tagBackend.id]))
+
+    // Verify Tasks.subtasks join field returns populated child tasks referencing this parent
+    const joinedSubtasks = (populatedParent.subtasks?.docs ?? []) as Task[]
+    expect(joinedSubtasks).toHaveLength(2)
+    expect(joinedSubtasks.every((doc) => typeof doc === 'object' && doc !== null)).toBe(true)
+    const joinedSubtaskIds = joinedSubtasks.map((doc) => doc.id)
+    expect(joinedSubtaskIds.sort()).toEqual([subtaskA.id, subtaskB.id].sort())
+    expect(joinedSubtaskIds).not.toContain(parentTask.id)
+    expect(joinedSubtaskIds).not.toContain(otherProjectTask.id)
+
+    // Verify Projects.tasks join field returns populated tasks belonging to the project
+    const populatedProject = await payload.findByID({
+      collection: 'projects',
+      depth: 1,
+      id: project.id,
+      overrideAccess: true,
+    })
+    const joinedProjectTasks = (populatedProject.tasks?.docs ?? []) as Task[]
+    expect(joinedProjectTasks).toHaveLength(3)
+    expect(joinedProjectTasks.every((doc) => typeof doc === 'object' && doc !== null)).toBe(true)
+    const joinedProjectTaskIds = joinedProjectTasks.map((doc) => doc.id)
+    expect(joinedProjectTaskIds.sort()).toEqual([parentTask.id, subtaskA.id, subtaskB.id].sort())
+    expect(joinedProjectTaskIds).not.toContain(otherProjectTask.id)
+
+    const populatedOtherProject = await payload.findByID({
+      collection: 'projects',
+      depth: 1,
+      id: otherProject.id,
+      overrideAccess: true,
+    })
+    const joinedOtherProjectTasks = (populatedOtherProject.tasks?.docs ?? []) as Task[]
+    expect(joinedOtherProjectTasks.map((doc) => doc.id)).toEqual([otherProjectTask.id])
 
     await expect(
       payload.update({
@@ -305,7 +324,7 @@ describe('Projects and Tasks collections', () => {
         method: 'tools/call',
         params: {
           arguments: {
-            documents: [{ data: { color: '#299438', name: projectName } }],
+            documents: [{ data: { name: projectName } }],
             returning: true,
             slug: 'projects',
           },
@@ -319,7 +338,7 @@ describe('Projects and Tasks collections', () => {
     const mcpProjectDoc = createProjectJson.result?.structuredContent?.docs?.[0]?.doc
     const mcpProjectId: number = mcpProjectDoc?.id
     expect(mcpProjectId).toBeDefined()
-    expect(mcpProjectDoc?.viewStyle).toBe('list')
+    expect(mcpProjectDoc?.isArchived).toBe(false)
     createdProjectIds.push(mcpProjectId)
 
     const taskTitle = `MCP Task ${randomUUID()}`

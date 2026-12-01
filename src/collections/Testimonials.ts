@@ -16,7 +16,7 @@ export const Testimonials: CollectionConfig = {
     update: canMutateTenantContent,
   },
   admin: {
-    defaultColumns: ['authorName', 'company', 'rating', 'featured', 'sortOrder', 'updatedAt'],
+    defaultColumns: ['authorName', 'company', 'rating', 'updatedAt'],
     group: 'Website',
     useAsTitle: 'authorName',
   },
@@ -68,24 +68,6 @@ export const Testimonials: CollectionConfig = {
       defaultValue: 5,
       max: 5,
       min: 1,
-    },
-    {
-      name: 'featured',
-      type: 'checkbox',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: false,
-      index: true,
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: 0,
-      index: true,
     },
   ],
 }
