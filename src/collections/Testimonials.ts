@@ -9,6 +9,7 @@ import {
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
+  orderable: true,
   access: {
     create: canCreateTenantContent,
     delete: canMutateTenantContent,

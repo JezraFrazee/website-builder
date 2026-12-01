@@ -384,12 +384,21 @@ export interface Tenant {
  */
 export interface Page {
   id: number;
+  _order?: string | null;
   tenant?: (number | null) | Tenant;
   title: string;
   /**
    * URL slug, unique per tenant. Auto-generated from title if left empty.
    */
   slug: string;
+  /**
+   * Navigation menus where this published page appears automatically (ordered by list order).
+   */
+  navLocations?: ('header' | 'footer-main' | 'footer-legal')[] | null;
+  /**
+   * Optional label override in navigation menus. Defaults to the page title.
+   */
+  navLabel?: string | null;
   layout?:
     | (
         | HeroBlock
@@ -604,6 +613,7 @@ export interface TestimonialsSectionBlock {
  */
 export interface Testimonial {
   id: number;
+  _order?: string | null;
   tenant?: (number | null) | Tenant;
   quote: string;
   authorName: string;
@@ -657,6 +667,7 @@ export interface FAQSectionBlock {
  */
 export interface Faq {
   id: number;
+  _order?: string | null;
   tenant?: (number | null) | Tenant;
   question: string;
   answer: LexicalRichText<LexicalNodes_4D0D72AF>;
@@ -1176,6 +1187,7 @@ export interface Contact {
  */
 export interface Project {
   id: number;
+  _order?: string | null;
   name: string;
   description?: string | null;
   tasks?: {
@@ -1201,6 +1213,7 @@ export interface Project {
  */
 export interface Task {
   id: number;
+  _order?: string | null;
   title: string;
   description?: string | null;
   project?: (number | null) | Project;
@@ -1239,7 +1252,10 @@ export interface Header {
   tenant?: (number | null) | Tenant;
   logo?: (number | null) | Media;
   logoText?: string | null;
-  navItems?:
+  /**
+   * Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).
+   */
+  extraLinks?:
     | {
         label: string;
         url: string;
@@ -1272,17 +1288,18 @@ export interface Footer {
   tenant?: (number | null) | Tenant;
   logo?: (number | null) | Media;
   tagline?: string | null;
-  columns?:
+  /**
+   * Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).
+   */
+  extraLinks?:
     | {
-        heading: string;
-        links?:
-          | {
-              label: string;
-              url: string;
-              openInNewTab?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
+        label: string;
+        url: string;
+        openInNewTab?: boolean | null;
+        /**
+         * Which footer link group this extra link is appended to.
+         */
+        location?: ('footer-main' | 'footer-legal') | null;
         id?: string | null;
       }[]
     | null;
@@ -1590,9 +1607,12 @@ export interface TenantsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  _order?: T;
   tenant?: T;
   title?: T;
   slug?: T;
+  navLocations?: T;
+  navLabel?: T;
   layout?:
     | T
     | {
@@ -1997,6 +2017,7 @@ export interface RedirectsSelect<T extends boolean = true> {
  * via the `definition` "faqs_select".
  */
 export interface FaqsSelect<T extends boolean = true> {
+  _order?: T;
   tenant?: T;
   question?: T;
   answer?: T;
@@ -2011,6 +2032,7 @@ export interface FaqsSelect<T extends boolean = true> {
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
+  _order?: T;
   tenant?: T;
   quote?: T;
   authorName?: T;
@@ -2155,6 +2177,7 @@ export interface ContactsSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
   description?: T;
   tasks?: T;
@@ -2169,6 +2192,7 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "tasks_select".
  */
 export interface TasksSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   description?: T;
   project?: T;
@@ -2193,7 +2217,7 @@ export interface HeaderSelect<T extends boolean = true> {
   tenant?: T;
   logo?: T;
   logoText?: T;
-  navItems?:
+  extraLinks?:
     | T
     | {
         label?: T;
@@ -2221,18 +2245,13 @@ export interface FooterSelect<T extends boolean = true> {
   tenant?: T;
   logo?: T;
   tagline?: T;
-  columns?:
+  extraLinks?:
     | T
     | {
-        heading?: T;
-        links?:
-          | T
-          | {
-              label?: T;
-              url?: T;
-              openInNewTab?: T;
-              id?: T;
-            };
+        label?: T;
+        url?: T;
+        openInNewTab?: T;
+        location?: T;
         id?: T;
       };
   socialLinks?:

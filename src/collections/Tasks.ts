@@ -25,6 +25,7 @@ const syncCompletedAt: CollectionBeforeChangeHook = ({ data, operation, original
 
 export const Tasks: CollectionConfig = {
   slug: 'tasks',
+  orderable: true,
   admin: {
     defaultColumns: ['title', 'project', 'status', 'priority', 'dueDate', 'tags'],
     useAsTitle: 'title',

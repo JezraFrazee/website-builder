@@ -21,9 +21,18 @@ export const Header: CollectionConfig = {
       type: 'text',
     },
     {
-      name: 'navItems',
+      name: 'extraLinks',
       type: 'array',
+      admin: {
+        description:
+          'Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).',
+      },
       fields: createLinkFields({ required: true }),
+      label: 'Extra Links',
+      labels: {
+        plural: 'Extra Links',
+        singular: 'Extra Link',
+      },
     },
     {
       name: 'ctaButton',

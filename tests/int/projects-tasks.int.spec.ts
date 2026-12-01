@@ -433,4 +433,75 @@ describe('Projects and Tasks collections', () => {
     )
     expect((await deleteProjectRes.json()).result?.isError).not.toBe(true)
   })
+
+  it('enables orderable (_order populated and sortable) on projects and tasks', async () => {
+    expect(payload.collections.projects.config.orderable).toBe(true)
+    expect(payload.collections.tasks.config.orderable).toBe(true)
+
+    const firstProject = await payload.create({
+      collection: 'projects',
+      data: { name: `Order Project 1 ${randomUUID()}` },
+      overrideAccess: true,
+    })
+    const secondProject = await payload.create({
+      collection: 'projects',
+      data: { name: `Order Project 2 ${randomUUID()}` },
+      overrideAccess: true,
+    })
+    createdProjectIds.push(firstProject.id, secondProject.id)
+
+    expect(typeof firstProject._order).toBe('string')
+    expect(typeof secondProject._order).toBe('string')
+    expect((firstProject._order ?? '') < (secondProject._order ?? '')).toBe(true)
+
+    const sortedProjects = await payload.find({
+      collection: 'projects',
+      overrideAccess: true,
+      sort: '_order',
+      where: { id: { in: [firstProject.id, secondProject.id] } },
+    })
+    expect(sortedProjects.docs.map((doc) => doc.id)).toEqual([firstProject.id, secondProject.id])
+
+    const firstTask = await payload.create({
+      collection: 'tasks',
+      data: {
+        priority: '2',
+        project: firstProject.id,
+        status: 'todo',
+        title: `Order Task 1 ${randomUUID()}`,
+      },
+      overrideAccess: true,
+    })
+    const secondTask = await payload.create({
+      collection: 'tasks',
+      data: {
+        priority: '2',
+        project: firstProject.id,
+        status: 'todo',
+        title: `Order Task 2 ${randomUUID()}`,
+      },
+      overrideAccess: true,
+    })
+    createdTaskIds.push(firstTask.id, secondTask.id)
+
+    expect(typeof firstTask._order).toBe('string')
+    expect(typeof secondTask._order).toBe('string')
+    expect((firstTask._order ?? '') < (secondTask._order ?? '')).toBe(true)
+
+    const sortedTasks = await payload.find({
+      collection: 'tasks',
+      overrideAccess: true,
+      sort: '_order',
+      where: { id: { in: [firstTask.id, secondTask.id] } },
+    })
+    expect(sortedTasks.docs.map((doc) => doc.id)).toEqual([firstTask.id, secondTask.id])
+
+    const reversedTasks = await payload.find({
+      collection: 'tasks',
+      overrideAccess: true,
+      sort: '-_order',
+      where: { id: { in: [firstTask.id, secondTask.id] } },
+    })
+    expect(reversedTasks.docs.map((doc) => doc.id)).toEqual([secondTask.id, firstTask.id])
+  })
 })

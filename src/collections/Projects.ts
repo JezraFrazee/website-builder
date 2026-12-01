@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
+  orderable: true,
   admin: {
     defaultColumns: ['name', 'isArchived', 'updatedAt'],
     useAsTitle: 'name',

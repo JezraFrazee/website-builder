@@ -9,6 +9,7 @@ import {
 
 export const FAQs: CollectionConfig = {
   slug: 'faqs',
+  orderable: true,
   access: {
     create: canCreateTenantContent,
     delete: canMutateTenantContent,
