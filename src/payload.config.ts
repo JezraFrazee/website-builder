@@ -24,6 +24,7 @@ export default buildConfig({
   collections: [Users, Media, Folders, Tags],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
@@ -37,7 +38,27 @@ export default buildConfig({
     fallback: true,
     defaultLocale: 'en',
   },
-  plugins: [mcpPlugin({})],
+  plugins: [
+    mcpPlugin({
+      access: ({ req }) => Boolean(req.user),
+      collections: {
+        users: {
+          tools: {
+            create: false,
+            delete: false,
+            update: false,
+          },
+        },
+      },
+      mcp: {
+        serverOptions: {
+          serverInfo: {
+            name: 'website-builder',
+          },
+        },
+      },
+    }),
+  ],
   upload: {
     transformers: [sharpTransformer()],
   },

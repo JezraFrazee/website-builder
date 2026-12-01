@@ -62,6 +62,47 @@ Alternatively, you can use [Docker](https://www.docker.com) to spin up this temp
 
 That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
 
+## Cursor MCP Setup
+
+The Payload MCP server runs at `/api/mcp` with built-in OAuth 2.1 (`/admin/mcp/authorize`) and Payload user API keys (`Authorization: users API-Key <key>`).
+
+### Local (OAuth, default)
+
+`.cursor/mcp.json` is preconfigured for `http://localhost:3000/api/mcp`. Start the dev server (`pnpm dev`), ensure an admin user exists at `/admin`, enable the `payload` MCP server in Cursor, and click **Allow** when the browser opens `/admin/mcp/authorize`.
+
+### Production
+
+Set `NEXT_PUBLIC_SERVER_URL=https://your-domain.com` on the deployed app, then point Cursor to `https://your-domain.com/api/mcp` (OAuth) or pass an API key generated on a user in Payload Admin:
+
+```json
+{
+  "mcpServers": {
+    "payload-prod": {
+      "url": "https://your-domain.com/api/mcp",
+      "headers": {
+        "Authorization": "users API-Key YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### Local stdio (no dev server required)
+
+```json
+{
+  "mcpServers": {
+    "payload-stdio": {
+      "command": "pnpm",
+      "args": ["exec", "payload-mcp"],
+      "env": {
+        "PAYLOAD_MCP_AUTHORIZATION": "users API-Key YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
 ## Questions
 
 If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
