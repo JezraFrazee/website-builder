@@ -185,9 +185,7 @@ describe('Tenant-scoped website builder collections', () => {
       data: {
         answer: lexicalParagraph('Alpha ships within 24 hours.'),
         category: 'Shipping',
-        isPublished: true,
         question: 'How fast does Alpha ship?',
-        sortOrder: 1,
         tenant: tenantA.id,
       },
       overrideAccess: false,
@@ -200,9 +198,7 @@ describe('Tenant-scoped website builder collections', () => {
       data: {
         answer: lexicalParagraph('Beta is invite-only.'),
         category: 'Access',
-        isPublished: false,
         question: 'How do I join Beta?',
-        sortOrder: 1,
         tenant: tenantB.id,
       },
       overrideAccess: false,
@@ -216,10 +212,8 @@ describe('Tenant-scoped website builder collections', () => {
         authorName: 'Maya Lin',
         authorRole: 'CTO',
         company: 'Northstar Labs',
-        featured: true,
         quote: 'Alpha cut our launch time in half.',
         rating: 5,
-        sortOrder: 1,
         tenant: tenantA.id,
       },
       overrideAccess: false,
@@ -233,10 +227,8 @@ describe('Tenant-scoped website builder collections', () => {
         authorName: 'Sam Patel',
         authorRole: 'Founder',
         company: 'Orbit Co',
-        featured: false,
         quote: 'Beta powers our entire storefront.',
         rating: 4,
-        sortOrder: 2,
         tenant: tenantB.id,
       },
       overrideAccess: false,
@@ -355,7 +347,6 @@ describe('Tenant-scoped website builder collections', () => {
       collection: 'redirects',
       data: {
         from: '/legacy-home',
-        isActive: true,
         redirectType: '301',
         tenant: tenantA.id,
         to: {
@@ -372,7 +363,6 @@ describe('Tenant-scoped website builder collections', () => {
       collection: 'redirects',
       data: {
         from: '/legacy-home',
-        isActive: false,
         redirectType: '302',
         tenant: tenantB.id,
         to: {
@@ -503,7 +493,7 @@ describe('Tenant-scoped website builder collections', () => {
     ).rejects.toThrow()
   })
 
-  it('enforces public published/active visibility and tenant isolation for users and roles', async () => {
+  it('enforces public visibility and tenant isolation for users and roles', async () => {
     const publicPages = await payload.find({
       collection: 'pages',
       overrideAccess: false,
@@ -518,14 +508,32 @@ describe('Tenant-scoped website builder collections', () => {
       overrideAccess: false,
       where: { id: { in: [tenantAFaq.id, tenantBFaq.id] } },
     })
-    expect(publicFaqs.docs.map((f) => f.id)).toEqual([tenantAFaq.id])
+    expect(publicFaqs.docs.map((f) => f.id).sort()).toEqual([tenantAFaq.id, tenantBFaq.id].sort())
 
     const publicRedirects = await payload.find({
       collection: 'redirects',
       overrideAccess: false,
       where: { id: { in: [tenantARedirect.id, tenantBRedirect.id] } },
     })
-    expect(publicRedirects.docs.map((r) => r.id)).toEqual([tenantARedirect.id])
+    expect(publicRedirects.docs.map((r) => r.id).sort()).toEqual(
+      [tenantARedirect.id, tenantBRedirect.id].sort(),
+    )
+
+    const tenantAVisibleFaqs = await payload.find({
+      collection: 'faqs',
+      overrideAccess: false,
+      user: tenantAAdmin,
+      where: { id: { in: [tenantAFaq.id, tenantBFaq.id] } },
+    })
+    expect(tenantAVisibleFaqs.docs.map((f) => f.id)).toEqual([tenantAFaq.id])
+
+    const tenantAVisibleRedirects = await payload.find({
+      collection: 'redirects',
+      overrideAccess: false,
+      user: tenantAAdmin,
+      where: { id: { in: [tenantARedirect.id, tenantBRedirect.id] } },
+    })
+    expect(tenantAVisibleRedirects.docs.map((r) => r.id)).toEqual([tenantARedirect.id])
 
     const tenantAPages = await payload.find({
       collection: 'pages',

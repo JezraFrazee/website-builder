@@ -216,7 +216,14 @@ export interface Config {
     'payload-migrations': PayloadMigration;
     'payload-llm-instructions': PayloadLlmInstruction;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    projects: {
+      tasks: 'tasks';
+    };
+    tasks: {
+      subtasks: 'tasks';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     tenants: TenantsSelect<false> | TenantsSelect<true>;
@@ -601,8 +608,6 @@ export interface Faq {
   question: string;
   answer: LexicalRichText<LexicalNodes_4D0D72AF>;
   category?: string | null;
-  sortOrder?: number | null;
-  isPublished?: boolean | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -640,8 +645,6 @@ export interface Testimonial {
   company?: string | null;
   avatar?: (number | null) | Media;
   rating?: number | null;
-  featured?: boolean | null;
-  sortOrder?: number | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -699,7 +702,6 @@ export interface Redirect {
     url?: string | null;
   };
   redirectType: '301' | '302';
-  isActive?: boolean | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -798,12 +800,12 @@ export interface Project {
   id: number;
   name: string;
   description?: string | null;
-  parent?: (number | null) | Project;
-  color?: string | null;
-  viewStyle: 'list' | 'board';
-  isFavorite?: boolean | null;
+  tasks?: {
+    docs?: (number | Task)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   isArchived?: boolean | null;
-  sortOrder?: number | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -830,11 +832,15 @@ export interface Task {
    * Optional recurrence rule or schedule (e.g. "every weekday", "RRULE:FREQ=WEEKLY")
    */
   recurrence?: string | null;
+  subtasks?: {
+    docs?: (number | Task)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   status: 'todo' | 'in-progress' | 'done';
   completedAt?: string | null;
   priority: '1' | '2' | '3' | '4';
   tags?: (number | Tag)[] | null;
-  sortOrder?: number | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -978,8 +984,6 @@ export interface SiteMetadata {
   favicon?: (number | null) | Media;
   defaultOgImage?: (number | null) | Media;
   canonicalUrl?: string | null;
-  twitterHandle?: string | null;
-  analyticsId?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -1374,7 +1378,6 @@ export interface RedirectsSelect<T extends boolean = true> {
         url?: T;
       };
   redirectType?: T;
-  isActive?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1389,8 +1392,6 @@ export interface FaqsSelect<T extends boolean = true> {
   question?: T;
   answer?: T;
   category?: T;
-  sortOrder?: T;
-  isPublished?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1408,8 +1409,6 @@ export interface TestimonialsSelect<T extends boolean = true> {
   company?: T;
   avatar?: T;
   rating?: T;
-  featured?: T;
-  sortOrder?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1549,12 +1548,8 @@ export interface ContactsSelect<T extends boolean = true> {
 export interface ProjectsSelect<T extends boolean = true> {
   name?: T;
   description?: T;
-  parent?: T;
-  color?: T;
-  viewStyle?: T;
-  isFavorite?: T;
+  tasks?: T;
   isArchived?: T;
-  sortOrder?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1571,11 +1566,11 @@ export interface TasksSelect<T extends boolean = true> {
   parent?: T;
   dueDate?: T;
   recurrence?: T;
+  subtasks?: T;
   status?: T;
   completedAt?: T;
   priority?: T;
   tags?: T;
-  sortOrder?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1695,8 +1690,6 @@ export interface SiteMetadataSelect<T extends boolean = true> {
   favicon?: T;
   defaultOgImage?: T;
   canonicalUrl?: T;
-  twitterHandle?: T;
-  analyticsId?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

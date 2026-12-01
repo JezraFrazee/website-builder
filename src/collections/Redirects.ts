@@ -8,7 +8,7 @@ import type {
 import {
   canCreateTenantContent,
   canMutateTenantContent,
-  canReadPublishedOrAuthenticated,
+  canReadPublicOrTenantScoped,
   enforceTenantWriteRole,
 } from '@/access/tenantAccess'
 import { validateUniquePerTenant } from '@/utilities/tenantUnique'
@@ -59,15 +59,11 @@ export const Redirects: CollectionConfig = {
   access: {
     create: canCreateTenantContent,
     delete: canMutateTenantContent,
-    read: canReadPublishedOrAuthenticated({
-      isActive: {
-        equals: true,
-      },
-    }),
+    read: canReadPublicOrTenantScoped,
     update: canMutateTenantContent,
   },
   admin: {
-    defaultColumns: ['from', 'redirectType', 'isActive', 'updatedAt'],
+    defaultColumns: ['from', 'redirectType', 'updatedAt'],
     group: 'Website',
     useAsTitle: 'from',
   },
@@ -146,15 +142,6 @@ export const Redirects: CollectionConfig = {
         { label: '302 - Temporary', value: '302' },
       ],
       required: true,
-    },
-    {
-      name: 'isActive',
-      type: 'checkbox',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: true,
-      index: true,
     },
   ],
 }

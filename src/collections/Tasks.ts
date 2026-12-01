@@ -91,6 +91,15 @@ export const Tasks: CollectionConfig = {
       ],
     },
     {
+      name: 'subtasks',
+      type: 'join',
+      admin: {
+        defaultColumns: ['title', 'status', 'priority', 'dueDate'],
+      },
+      collection: 'tasks',
+      on: 'parent',
+    },
+    {
       name: 'status',
       type: 'select',
       admin: {
@@ -141,15 +150,6 @@ export const Tasks: CollectionConfig = {
       hasMany: true,
       index: true,
       relationTo: 'tags',
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      admin: {
-        position: 'sidebar',
-      },
-      defaultValue: 0,
-      index: true,
     },
   ],
   hooks: {
