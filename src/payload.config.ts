@@ -8,9 +8,12 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { isSuperAdmin } from './access/isSuperAdmin'
+import { Contacts } from './collections/Contacts'
 import { Folders } from './collections/Folders'
 import { Media } from './collections/Media'
+import { Projects } from './collections/Projects'
 import { Tags } from './collections/Tags'
+import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
 import { Users } from './collections/Users'
 
@@ -24,7 +27,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Tenants, Media, Folders, Tags],
+  collections: [Users, Tenants, Media, Folders, Tags, Contacts, Projects, Tasks],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
