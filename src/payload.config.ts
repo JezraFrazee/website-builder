@@ -1,15 +1,18 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
+import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
+import { isSuperAdmin } from './access/isSuperAdmin'
 import { Folders } from './collections/Folders'
+import { Media } from './collections/Media'
 import { Tags } from './collections/Tags'
+import { Tenants } from './collections/Tenants'
+import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +24,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Folders, Tags],
+  collections: [Users, Tenants, Media, Folders, Tags],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -39,6 +42,28 @@ export default buildConfig({
     defaultLocale: 'en',
   },
   plugins: [
+    multiTenantPlugin({
+      collections: {},
+      tenantsArrayField: {
+        includeDefaultField: true,
+        rowFields: [
+          {
+            name: 'roles',
+            type: 'select',
+            defaultValue: ['tenant-viewer'],
+            hasMany: true,
+            options: [
+              { label: 'Tenant Admin', value: 'tenant-admin' },
+              { label: 'Tenant Editor', value: 'tenant-editor' },
+              { label: 'Tenant Viewer', value: 'tenant-viewer' },
+            ],
+            required: true,
+            saveToJWT: true,
+          },
+        ],
+      },
+      userHasAccessToAllTenants: (user) => isSuperAdmin(user),
+    }),
     mcpPlugin({
       access: ({ req }) => Boolean(req.user),
       collections: {

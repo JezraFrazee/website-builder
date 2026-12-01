@@ -17,6 +17,9 @@ importers:
       '@payloadcms/plugin-mcp':
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))
+      '@payloadcms/plugin-multi-tenant':
+        specifier: 4.0.0-beta.12
+        version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))
       '@payloadcms/richtext-lexical':
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(@faceless-ui/modal@3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@faceless-ui/scroll-info@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(yjs@13.6.33)
@@ -1721,6 +1724,12 @@ packages:
   '@payloadcms/plugin-mcp@4.0.0-beta.12':
     resolution: {integrity: sha512-OjOQQL/Ea+yxk2/Q1GpLkUKPO5nAjqWfuK2e4MFc/5soS8CvWyqKoW382aWQBE6EAHOo8Pixa5rYRvLorPuTNg==}
     hasBin: true
+    peerDependencies:
+      '@payloadcms/ui': 4.0.0-beta.12
+      payload: 4.0.0-beta.12
+
+  '@payloadcms/plugin-multi-tenant@4.0.0-beta.12':
+    resolution: {integrity: sha512-lRUtz6jcLSx6lRE1kSSksPA48idbEQ7AwUUQck6IjMcmAAl2Ftl+1JvDUWbqohLHB8Htgr/U9rVbrAyI+YUq0g==}
     peerDependencies:
       '@payloadcms/ui': 4.0.0-beta.12
       payload: 4.0.0-beta.12
@@ -6023,6 +6032,11 @@ snapshots:
       payload: 4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3)
       tsx: 4.23.15
 
+  '@payloadcms/plugin-multi-tenant@4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))':
+    dependencies:
+      '@payloadcms/ui': 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      payload: 4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3)
+
   '@payloadcms/richtext-lexical@4.0.0-beta.12(@faceless-ui/modal@3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@faceless-ui/scroll-info@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(monaco-editor@0.58.0)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(yjs@13.6.33)':
     dependencies:
       '@faceless-ui/modal': 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -7161,7 +7175,7 @@ snapshots:
       eslint: 9.39.5
       eslint-import-resolver-node: 0.3.10
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.39.5)
       eslint-plugin-react: 7.37.5(eslint@9.39.5)
       eslint-plugin-react-hooks: 7.1.1(eslint@9.39.5)
@@ -7195,7 +7209,7 @@ snapshots:
       tinyglobby: 0.2.17
       unrs-resolver: 1.13.0
     optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5)
     transitivePeerDependencies:
       - supports-color
 
@@ -7210,7 +7224,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.0
