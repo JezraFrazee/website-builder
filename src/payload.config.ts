@@ -8,13 +8,17 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { isSuperAdmin } from './access/isSuperAdmin'
+import { ContactInfo } from './collections/ContactInfo'
 import { Contacts } from './collections/Contacts'
 import { FAQs } from './collections/FAQs'
 import { Folders } from './collections/Folders'
+import { Footer } from './collections/Footer'
+import { Header } from './collections/Header'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Projects } from './collections/Projects'
 import { Redirects } from './collections/Redirects'
+import { SiteMetadata } from './collections/SiteMetadata'
 import { Tags } from './collections/Tags'
 import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
@@ -44,6 +48,10 @@ export default buildConfig({
     Contacts,
     Projects,
     Tasks,
+    Header,
+    Footer,
+    ContactInfo,
+    SiteMetadata,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -68,6 +76,18 @@ export default buildConfig({
         pages: {},
         redirects: {},
         testimonials: {},
+        header: {
+          isGlobal: true,
+        },
+        footer: {
+          isGlobal: true,
+        },
+        'contact-info': {
+          isGlobal: true,
+        },
+        'site-metadata': {
+          isGlobal: true,
+        },
       },
       tenantsArrayField: {
         includeDefaultField: true,
