@@ -1,4 +1,4 @@
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -59,10 +59,17 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
+  db: mongooseAdapter({
+    connectOptions: {
+      // Conservative serverless pool and timeout defaults for MongoDB Atlas on Vercel.
+      maxIdleTimeMS: 30_000,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 10_000,
     },
+    // Wait for indexes before running tests so fresh replica sets do not hit
+    // catalog-change write conflicts on the first transaction.
+    ensureIndexes: Boolean(process.env.VITEST),
+    url: process.env.DATABASE_URI || process.env.DATABASE_URL || '',
   }),
   localization: {
     locales: [{ code: 'en', label: 'English' }],

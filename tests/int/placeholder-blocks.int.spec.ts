@@ -87,11 +87,11 @@ const findLayoutBlocks = (fields: Field[]): Block[] => {
 describe('Page placeholder blocks', () => {
   let payload: Payload
 
-  const createdPageIds: number[] = []
-  const createdFaqIds: number[] = []
-  const createdTestimonialIds: number[] = []
-  const createdTenantIds: number[] = []
-  const createdUserIds: number[] = []
+  const createdPageIds: string[] = []
+  const createdFaqIds: string[] = []
+  const createdTestimonialIds: string[] = []
+  const createdTenantIds: string[] = []
+  const createdUserIds: string[] = []
 
   let superAdmin: User
   let tenant: Tenant
