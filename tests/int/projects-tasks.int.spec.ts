@@ -24,13 +24,13 @@ const mcpRequest = async (body: Record<string, unknown>, apiKey: string): Promis
 
 describe('Projects and Tasks collections', () => {
   let payload: Payload
-  let userId: string
+  let userId: number
   const apiKey = randomUUID()
   const email = `tasks-test-${randomUUID()}@example.com`
 
-  const createdTaskIds: string[] = []
-  const createdProjectIds: string[] = []
-  const createdTagIds: string[] = []
+  const createdTaskIds: number[] = []
+  const createdProjectIds: number[] = []
+  const createdTagIds: number[] = []
 
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
@@ -336,7 +336,7 @@ describe('Projects and Tasks collections', () => {
     const createProjectJson = await createProjectRes.json()
     expect(createProjectJson.result?.isError).not.toBe(true)
     const mcpProjectDoc = createProjectJson.result?.structuredContent?.docs?.[0]?.doc
-    const mcpProjectId: string = mcpProjectDoc?.id
+    const mcpProjectId: number = mcpProjectDoc?.id
     expect(mcpProjectId).toBeDefined()
     expect(mcpProjectDoc?.isArchived).toBe(false)
     createdProjectIds.push(mcpProjectId)
@@ -368,7 +368,7 @@ describe('Projects and Tasks collections', () => {
     const createTaskJson = await createTaskRes.json()
     expect(createTaskJson.result?.isError).not.toBe(true)
     const mcpTaskDoc = createTaskJson.result?.structuredContent?.docs?.[0]?.doc
-    const mcpTaskId: string = mcpTaskDoc?.id
+    const mcpTaskId: number = mcpTaskDoc?.id
     expect(mcpTaskId).toBeDefined()
     expect(mcpTaskDoc?.status).toBe('todo')
     expect(mcpTaskDoc?.priority).toBe('4')

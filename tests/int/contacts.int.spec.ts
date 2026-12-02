@@ -27,8 +27,8 @@ describe('Contacts collection', () => {
   let payload: Payload
   let user: User
   const apiKey = randomUUID()
-  const createdContactIds: string[] = []
-  const createdTagIds: string[] = []
+  const createdContactIds: number[] = []
+  const createdTagIds: number[] = []
 
   beforeAll(async () => {
     payload = await getPayload({ config: await config })

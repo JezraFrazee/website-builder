@@ -1,8 +1,7 @@
-import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { s3Storage } from '@payloadcms/storage-s3'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -25,14 +24,9 @@ import { Tasks } from './collections/Tasks'
 import { Tenants } from './collections/Tenants'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
-import { buildR2StorageOptions } from './utilities/r2Storage'
-import { getAllowedOrigins, getServerURL } from './utilities/serverURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-
-const serverURL = getServerURL()
-const allowedOrigins = getAllowedOrigins()
 
 export default buildConfig({
   admin: {
@@ -59,25 +53,16 @@ export default buildConfig({
     ContactInfo,
     SiteMetadata,
   ],
-  cors: [...allowedOrigins],
-  csrf: [...allowedOrigins],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
-  serverURL,
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: mongooseAdapter({
-    connectOptions: {
-      // Conservative serverless pool and timeout defaults for MongoDB Atlas on Vercel.
-      maxIdleTimeMS: 30_000,
-      maxPoolSize: 10,
-      serverSelectionTimeoutMS: 10_000,
+  db: sqliteAdapter({
+    client: {
+      url: process.env.DATABASE_URL || '',
     },
-    // Wait for indexes before running tests so fresh replica sets do not hit
-    // catalog-change write conflicts on the first transaction.
-    ensureIndexes: Boolean(process.env.VITEST),
-    url: process.env.DATABASE_URI || process.env.DATABASE_URL || '',
   }),
   localization: {
     locales: [{ code: 'en', label: 'English' }],
@@ -144,7 +129,6 @@ export default buildConfig({
       },
     }),
   ],
-  storage: [s3Storage(buildR2StorageOptions())],
   upload: {
     transformers: [sharpTransformer()],
   },
