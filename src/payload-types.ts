@@ -139,16 +139,16 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_500062EF".
+ * via the `definition` "LexicalNodes_4D0D72AF".
  */
-export type LexicalNodes_500062EF =
+export type LexicalNodes_4D0D72AF =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_500062EF>
+  | SerializedParagraphNode<LexicalNodes_4D0D72AF>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_500062EF>
+  | SerializedQuoteNode<LexicalNodes_4D0D72AF>
   | SerializedRelationshipNode<
       | 'users'
       | 'tenants'
@@ -170,11 +170,11 @@ export type LexicalNodes_500062EF =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_500062EF, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_500062EF, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_500062EF>
-  | SerializedListItemNode<LexicalNodes_500062EF>
-  | SerializedHeadingNode<LexicalNodes_500062EF>;
+  | SerializedAutoLinkNode<LexicalNodes_4D0D72AF, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_4D0D72AF, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_4D0D72AF>
+  | SerializedListItemNode<LexicalNodes_4D0D72AF>
+  | SerializedHeadingNode<LexicalNodes_4D0D72AF>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -248,7 +248,7 @@ export interface Config {
     'payload-llm-instructions': PayloadLlmInstructionsSelect<false> | PayloadLlmInstructionsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
   globals: {};
@@ -290,22 +290,22 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   roles?: ('super-admin' | 'user')[] | null;
   tenants?:
     | {
-        tenant: string | Tenant;
+        tenant: number | Tenant;
         roles: ('tenant-admin' | 'tenant-editor' | 'tenant-viewer')[];
         id?: string | null;
       }[]
     | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -348,7 +348,7 @@ export interface User {
  * via the `definition` "tenants".
  */
 export interface Tenant {
-  id: string;
+  id: number;
   name: string;
   /**
    * Used for URL paths and tenant identification.
@@ -369,11 +369,11 @@ export interface Tenant {
     | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -383,9 +383,9 @@ export interface Tenant {
  * via the `definition` "pages".
  */
 export interface Page {
-  id: string;
+  id: number;
   _order?: string | null;
-  tenant?: (string | null) | Tenant;
+  tenant?: (number | null) | Tenant;
   title: string;
   /**
    * URL slug, unique per tenant. Auto-generated from title if left empty.
@@ -435,15 +435,15 @@ export interface Page {
   seo?: {
     title?: string | null;
     description?: string | null;
-    ogImage?: (string | null) | Media;
+    ogImage?: (number | null) | Media;
   };
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -458,7 +458,7 @@ export interface HeroBlock {
   heading: string;
   subheading?: string | null;
   alignment?: ('left' | 'center') | null;
-  media?: (string | null) | Media;
+  media?: (number | null) | Media;
   links?:
     | {
         label: string;
@@ -477,17 +477,17 @@ export interface HeroBlock {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
+  id: number;
   alt: string;
-  _h_folders?: (string | null) | Folder;
-  _h_tags?: (string | Tag)[] | null;
+  _h_folders?: (number | null) | Folder;
+  _h_tags?: (number | Tag)[] | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -519,16 +519,16 @@ export interface Media {
  * via the `definition` "folders".
  */
 export interface Folder {
-  id: string;
-  _h_folders?: (string | null) | Folder;
+  id: number;
+  _h_folders?: (number | null) | Folder;
   name: string;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -540,16 +540,16 @@ export interface Folder {
  * via the `definition` "tags".
  */
 export interface Tag {
-  id: string;
-  _h_tags?: (string | null) | Tag;
+  id: number;
+  _h_tags?: (number | null) | Tag;
   name: string;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -602,7 +602,7 @@ export interface TestimonialsSectionBlock {
   heading?: string | null;
   description?: string | null;
   displayStyle?: ('grid' | 'carousel') | null;
-  testimonials: (string | Testimonial)[];
+  testimonials: (number | Testimonial)[];
   id?: string | null;
   blockName?: string | null;
   blockType: 'testimonialsSection';
@@ -612,22 +612,22 @@ export interface TestimonialsSectionBlock {
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
-  id: string;
+  id: number;
   _order?: string | null;
-  tenant?: (string | null) | Tenant;
+  tenant?: (number | null) | Tenant;
   quote: string;
   authorName: string;
   authorRole?: string | null;
   company?: string | null;
-  avatar?: (string | null) | Media;
+  avatar?: (number | null) | Media;
   rating?: number | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -656,7 +656,7 @@ export interface TestimonialsFeaturedBlock {
 export interface FAQSectionBlock {
   heading?: string | null;
   description?: string | null;
-  faqs: (string | Faq)[];
+  faqs: (number | Faq)[];
   id?: string | null;
   blockName?: string | null;
   blockType: 'faqSection';
@@ -666,19 +666,19 @@ export interface FAQSectionBlock {
  * via the `definition` "faqs".
  */
 export interface Faq {
-  id: string;
+  id: number;
   _order?: string | null;
-  tenant?: (string | null) | Tenant;
+  tenant?: (number | null) | Tenant;
   question: string;
-  answer: LexicalRichText<LexicalNodes_500062EF>;
+  answer: LexicalRichText<LexicalNodes_4D0D72AF>;
   category?: string | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1028,7 +1028,7 @@ export interface ContentBlock {
   columns?:
     | {
         size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
-        richText: LexicalRichText<LexicalNodes_500062EF>;
+        richText: LexicalRichText<LexicalNodes_4D0D72AF>;
         id?: string | null;
       }[]
     | null;
@@ -1064,7 +1064,7 @@ export interface FeaturesBlock {
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
-  media: string | Media;
+  media: number | Media;
   caption?: string | null;
   size?: ('normal' | 'wide' | 'full') | null;
   id?: string | null;
@@ -1076,15 +1076,15 @@ export interface MediaBlock {
  * via the `definition` "redirects".
  */
 export interface Redirect {
-  id: string;
-  tenant?: (string | null) | Tenant;
+  id: number;
+  tenant?: (number | null) | Tenant;
   /**
    * Source path starting with "/" (e.g. /old-page).
    */
   from: string;
   to: {
     type: 'reference' | 'custom';
-    reference?: (string | null) | Page;
+    reference?: (number | null) | Page;
     /**
      * Relative path starting with "/" or absolute http(s):// URL.
      */
@@ -1093,11 +1093,11 @@ export interface Redirect {
   redirectType: '301' | '302';
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1107,10 +1107,10 @@ export interface Redirect {
  * via the `definition` "contacts".
  */
 export interface Contact {
-  id: string;
+  id: number;
   fullName?: string | null;
-  photo?: (string | null) | Media;
-  tags?: (string | Tag)[] | null;
+  photo?: (number | null) | Media;
+  tags?: (number | Tag)[] | null;
   lastContactedAt?: string | null;
   firstName: string;
   lastName?: string | null;
@@ -1153,7 +1153,7 @@ export interface Contact {
     | null;
   relations?:
     | {
-        person: string | Contact;
+        person: number | Contact;
         relationType:
           | 'spouse'
           | 'partner'
@@ -1172,11 +1172,11 @@ export interface Contact {
   notes?: string | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1186,23 +1186,23 @@ export interface Contact {
  * via the `definition` "projects".
  */
 export interface Project {
-  id: string;
+  id: number;
   _order?: string | null;
   name: string;
   description?: string | null;
   tasks?: {
-    docs?: (string | Task)[];
+    docs?: (number | Task)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
   isArchived?: boolean | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1212,33 +1212,33 @@ export interface Project {
  * via the `definition` "tasks".
  */
 export interface Task {
-  id: string;
+  id: number;
   _order?: string | null;
   title: string;
   description?: string | null;
-  project?: (string | null) | Project;
-  parent?: (string | null) | Task;
+  project?: (number | null) | Project;
+  parent?: (number | null) | Task;
   dueDate?: string | null;
   /**
    * Optional recurrence rule or schedule (e.g. "every weekday", "RRULE:FREQ=WEEKLY")
    */
   recurrence?: string | null;
   subtasks?: {
-    docs?: (string | Task)[];
+    docs?: (number | Task)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
   status: 'todo' | 'in-progress' | 'done';
   completedAt?: string | null;
   priority: '1' | '2' | '3' | '4';
-  tags?: (string | Tag)[] | null;
+  tags?: (number | Tag)[] | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1248,9 +1248,9 @@ export interface Task {
  * via the `definition` "header".
  */
 export interface Header {
-  id: string;
-  tenant?: (string | null) | Tenant;
-  logo?: (string | null) | Media;
+  id: number;
+  tenant?: (number | null) | Tenant;
+  logo?: (number | null) | Media;
   logoText?: string | null;
   /**
    * Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).
@@ -1270,11 +1270,11 @@ export interface Header {
   };
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1284,9 +1284,9 @@ export interface Header {
  * via the `definition` "footer".
  */
 export interface Footer {
-  id: string;
-  tenant?: (string | null) | Tenant;
-  logo?: (string | null) | Media;
+  id: number;
+  tenant?: (number | null) | Tenant;
+  logo?: (number | null) | Media;
   tagline?: string | null;
   /**
    * Optional external or custom links appended after auto-generated navigation links. Internal page links are auto-generated from Pages (navLocations).
@@ -1313,11 +1313,11 @@ export interface Footer {
   copyrightText?: string | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1327,8 +1327,8 @@ export interface Footer {
  * via the `definition` "contact-info".
  */
 export interface ContactInfo {
-  id: string;
-  tenant?: (string | null) | Tenant;
+  id: number;
+  tenant?: (number | null) | Tenant;
   businessName?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -1356,11 +1356,11 @@ export interface ContactInfo {
   mapUrl?: string | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1370,22 +1370,22 @@ export interface ContactInfo {
  * via the `definition` "site-metadata".
  */
 export interface SiteMetadata {
-  id: string;
-  tenant?: (string | null) | Tenant;
+  id: number;
+  tenant?: (number | null) | Tenant;
   siteName: string;
   titleTemplate?: string | null;
   defaultTitle?: string | null;
   defaultDescription?: string | null;
-  favicon?: (string | null) | Media;
-  defaultOgImage?: (string | null) | Media;
+  favicon?: (number | null) | Media;
+  defaultOgImage?: (number | null) | Media;
   canonicalUrl?: string | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;
@@ -1395,7 +1395,7 @@ export interface SiteMetadata {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -1412,76 +1412,76 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
       } | null)
     | ({
         relationTo: 'tenants';
-        value: string | Tenant;
+        value: number | Tenant;
       } | null)
     | ({
         relationTo: 'pages';
-        value: string | Page;
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'redirects';
-        value: string | Redirect;
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'faqs';
-        value: string | Faq;
+        value: number | Faq;
       } | null)
     | ({
         relationTo: 'testimonials';
-        value: string | Testimonial;
+        value: number | Testimonial;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
       } | null)
     | ({
         relationTo: 'folders';
-        value: string | Folder;
+        value: number | Folder;
       } | null)
     | ({
         relationTo: 'tags';
-        value: string | Tag;
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'contacts';
-        value: string | Contact;
+        value: number | Contact;
       } | null)
     | ({
         relationTo: 'projects';
-        value: string | Project;
+        value: number | Project;
       } | null)
     | ({
         relationTo: 'tasks';
-        value: string | Task;
+        value: number | Task;
       } | null)
     | ({
         relationTo: 'header';
-        value: string | Header;
+        value: number | Header;
       } | null)
     | ({
         relationTo: 'footer';
-        value: string | Footer;
+        value: number | Footer;
       } | null)
     | ({
         relationTo: 'contact-info';
-        value: string | ContactInfo;
+        value: number | ContactInfo;
       } | null)
     | ({
         relationTo: 'site-metadata';
-        value: string | SiteMetadata;
+        value: number | SiteMetadata;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -1491,10 +1491,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -1514,7 +1514,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -1533,11 +1533,11 @@ export interface PayloadLlmInstruction {
   systemInstructions?: LexicalRichText<LexicalNodes_3DE324E4> | null;
   createdBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedBy?: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   } | null;
   updatedAt: string;
   createdAt: string;

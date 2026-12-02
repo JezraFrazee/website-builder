@@ -38,18 +38,12 @@ export const Users: CollectionConfig = {
       },
       defaultValue: async ({ req }) => {
         if (!req?.payload) return ['user']
-        // Use find(limit: 1) instead of count() because Payload's MongoDB adapter
-        // uses estimatedDocumentCount for unfiltered count(), which MongoDB forbids
-        // inside replica-set transactions.
-        const { docs } = await req.payload.find({
+        const { totalDocs } = await req.payload.count({
           collection: 'users',
-          depth: 0,
-          limit: 1,
           overrideAccess: true,
-          pagination: false,
           req,
         })
-        return docs.length === 0 ? ['super-admin'] : ['user']
+        return totalDocs === 0 ? ['super-admin'] : ['user']
       },
       hasMany: true,
       options: [

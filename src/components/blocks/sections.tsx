@@ -129,7 +129,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionBlock> = ({
     {testimonials && testimonials.length > 0 ? (
       <ul className="block-section__list">
         {testimonials.map((item, index) => {
-          if (typeof item === 'string') {
+          if (typeof item === 'number') {
             return <li key={item}>Testimonial #{item}</li>
           }
           return (
@@ -175,7 +175,7 @@ export const FAQsSection: React.FC<FAQSectionBlock> = ({
     {faqs && faqs.length > 0 ? (
       <ul className="block-section__list">
         {faqs.map((faq, index) => {
-          if (typeof faq === 'string') {
+          if (typeof faq === 'number') {
             return <li key={faq}>FAQ #{faq}</li>
           }
           return <li key={faq.id ?? index}>{faq.question}</li>
