@@ -7,10 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     fileParallelism: false,
-    globalSetup: ['./vitest.global-setup.ts'],
-    hookTimeout: 60_000,
-    include: ['tests/int/**/*.int.spec.ts'],
     setupFiles: ['./vitest.setup.ts'],
-    testTimeout: 30_000,
+    include: ['tests/int/**/*.int.spec.ts'],
   },
 })

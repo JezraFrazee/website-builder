@@ -57,12 +57,12 @@ const lexicalParagraph = (text: string): Faq['answer'] => ({
 describe('Tenant-scoped website builder collections', () => {
   let payload: Payload
 
-  const createdPageIds: string[] = []
-  const createdRedirectIds: string[] = []
-  const createdFaqIds: string[] = []
-  const createdTestimonialIds: string[] = []
-  const createdTenantIds: string[] = []
-  const createdUserIds: string[] = []
+  const createdPageIds: number[] = []
+  const createdRedirectIds: number[] = []
+  const createdFaqIds: number[] = []
+  const createdTestimonialIds: number[] = []
+  const createdTenantIds: number[] = []
+  const createdUserIds: number[] = []
 
   let superAdmin: User
   let tenantAAdmin: User
